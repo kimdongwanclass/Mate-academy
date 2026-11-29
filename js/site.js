@@ -50,11 +50,45 @@ document.getElementById('t-filter-bar').addEventListener('click',e=>{
    반·시간표는 여기나 data 파일에 손으로 적지 않는다. 시트만 고치면 5분 안에 반영됨. */
 const CLASS_API='https://script.google.com/macros/s/AKfycbyJaGLC1QJplM-Ij3PmnwtXrygEDW8kVNqvuJp6MOQdpUNGszal6AbzbzFYKm3_sb1E/exec?site=home';
 const CLASS_CACHE='mate_classes_home';
-const GRADE_BASE=['예비고1','고1','고2'];          /* 수업이 없어도 늘 보이는 학년 버튼 */
-const GRADE_ORDER=['예비고1','고1','고2','고3','N수','방학특강'];
+/* 학년 탭 규칙 (원장님 결정 2026-11-29, 목동·김포 공통)
+   시트 '학년' 값: 예비고1·예비고2·예비고3·고1·고2·고3·N수·전학년. '·'으로 이은 값은 나눠서 해당 탭 모두에 넣는다.
+   탭 자리는 고정 — 전체 → s1 → s2 → s3 → (s4) → N수 → 방학특강. 수업이 있는 탭만 보이고, 목록에 없는 값은 탭을 만들지 않는다(전체에서만 보임).
+   탭 이름은 오늘 날짜(한국 시간)로 정한다:
+     11~12월 — 예비고1 → '예비고1·중3', 예비고2 → '예비고2·고1', 예비고3 → '예비고3·고2'.
+               고1·고2 값이 남아 있으면 같은 학생들이므로 같은 자리(s2·s3)에 넣고, 예비 값이 없으면 이름은 '고1'처럼 그대로. 고3 값은 s4 '고3'.
+     1~10월  — 예비고1·고1 → '고1', 예비고2·고2 → '고2', 예비고3·고3 → '고3' (1·2월은 3월에 올라갈 학년). */
 const VAC_KEY='방학특강';   /* 구분이 겨울·여름인 반은 학년과 상관없이 이 버튼 하나로 모음 (시트 수정 불필요) */
-const GRADE_LABEL={'예비고1':'예비고1·중3'};
+const N_KEY='N수';
+const TAB_ORDER=['s1','s2','s3','s4',N_KEY,VAC_KEY];
 const ALL_GRADE=/^(전\s*학년|전체|공통)$/;   /* 시트 학년 칸이 이 값이면 모든 학년에 표시 */
+const kstMonth=now=>new Date((now||Date.now())+9*3600e3).getUTCMonth()+1;   /* UTC → 한국 시간의 월 */
+const preSeason=now=>kstMonth(now)>=11;
+/* 시트 학년 칸 → 값 목록. '예비고3·N수' → [예비고3, N수], '고1~고3' → [고1, 고2, 고3] */
+function gradeTokens(v){
+  const out=[];
+  String(v||'').split(/[·,\/]/).map(x=>x.replace(/\s/g,'').replace(/^n수$/i,'N수')).filter(Boolean).forEach(t=>{
+    const m=t.match(/^(예비)?고([123])[~∼\-](?:예비)?고?([123])$/);
+    if(m&&+m[2]<=+m[3]){for(let i=+m[2];i<=+m[3];i++)out.push((m[1]||'')+'고'+i);}else out.push(t);});
+  return out;
+}
+/* 학년 값 하나 → 탭 자리 (없으면 null = 탭 없음) */
+function gradeSlot(g,pre){
+  const m=g.match(/^(예비)?고([123])$/);
+  if(m)return 's'+(m[1]||!pre?+m[2]:+m[2]+1);
+  if(g===N_KEY)return N_KEY;
+  if(g==='중3'&&pre)return 's1';
+  return null;
+}
+let PRE_SEEN={};            /* 11~12월에 예비 값이 들어온 탭 자리 — 탭 이름에 '예비고2·고1'처럼 같이 적음 */
+function gradeLabel(k){
+  const m=/^s([1-4])$/.exec(k);if(!m)return k;
+  const n=+m[1];if(!preSeason())return '고'+n;
+  if(n===4)return '고3';
+  const cur=n===1?'중3':'고'+(n-1);
+  return PRE_SEEN[k]?'예비고'+n+'·'+cur:cur;
+}
+/* 카드에 붙는 학년 표시: 1~10월에는 '예비고1' → '고1' */
+function gradeChipText(it){return preSeason()?it.gradeText:String(it.gradeText).replace(/예비\s*고/g,'고');}
 const KIND_ORDER={'정규':0,'겨울':1,'여름':2};
 const SEASON={'겨울':{cls:'s-winter',badge:'<span class="sc-badge sc-winter">❄ 겨울방학 특강</span>'},
               '여름':{cls:'s-summer',badge:'<span class="sc-badge sc-summer">☀ 여름방학 특강</span>'}};
@@ -81,7 +115,7 @@ function timeText(days,time){
 }
 function toItem(c){
   const ns=(Array.isArray(c.teachers)?c.teachers:String(c.teachers||'').split(/[·,]/)).map(x=>String(x).trim().replace(/T$/,'')).filter(Boolean);
-  const grades=String(c.grade||'').split(/[·,\/]/).map(x=>x.trim()).filter(Boolean);
+  const grades=gradeTokens(c.grade);
   return {id:c.id,subj:c.subject||'',tnames:ns,teacher:ns.map(n=>n+'T').join(' · '),class_name:c.name||'',
     time:timeText(c.days,c.time),desc:c.intro||'',recommend:c.recommend||'',period:c.period||'',
     status:c.status||'',kind:c.kind||'정규',gradeText:c.grade||'',grades:grades.length?grades:['기타']};
@@ -99,23 +133,23 @@ function buildSchedule(data){
     .filter(c=>c&&c.branch===BRANCH&&c.status!=='종강').map(toItem).filter(it=>seasonOpen(it.kind));
   const ko=k=>KIND_ORDER[k]==null?9:KIND_ORDER[k],so=s=>{const i=SUBJ_ORDER.indexOf(s);return i<0?99:i;};
   list.sort((a,b)=>ko(a.kind)-ko(b.kind)||so(a.subj)-so(b.subj));
-  const out={},every=[];
+  const out={},every=[],pre=preSeason();
+  PRE_SEEN={};
   list.forEach(it=>{if(SEASON[it.kind])(out[VAC_KEY]=out[VAC_KEY]||[]).push(it);
     else if(it.grades.some(g=>ALL_GRADE.test(g)))every.push(it);
-    else it.grades.forEach(g=>(out[g]=out[g]||[]).push(it));});
-  SCHEDULE=out;
-  /* 학년이 '전학년'인 반은 따로 버튼을 만들지 않고, 보이는 모든 학년 버튼(방학특강 제외)에 같이 넣음 */
+    else it.grades.forEach(g=>{const k=gradeSlot(g,pre);if(!k)return;   /* 목록에 없는 값 — 탭을 만들지 않음 */
+      if(pre&&/^예비/.test(g))PRE_SEEN[k]=1;
+      if(!(out[k]=out[k]||[]).includes(it))out[k].push(it);});});
+  /* 학년이 '전학년'인 반은 따로 버튼을 만들지 않고 학년 탭 세 자리 모두에 넣음. 고3(11~12월)·N수 탭은 그 탭에 다른 수업이 있을 때만 같이 넣음 */
   if(every.length){
-    gradeKeys().filter(g=>g!==VAC_KEY).forEach(g=>{out[g]=(out[g]||[]).concat(every).sort((a,b)=>ko(a.kind)-ko(b.kind)||so(a.subj)-so(b.subj));});
+    if(pre)['s1','s2','s3'].forEach(k=>{PRE_SEEN[k]=1;});
+    ['s1','s2','s3'].concat(['s4',N_KEY].filter(k=>out[k])).forEach(k=>{out[k]=(out[k]||[]).concat(every).sort((a,b)=>ko(a.kind)-ko(b.kind)||so(a.subj)-so(b.subj));});
   }
+  SCHEDULE=out;ALL_LIST=list;
 }
-function gradeKeys(){
-  const ks=[...GRADE_BASE];
-  Object.keys(SCHEDULE).forEach(g=>{if(!ks.includes(g))ks.push(g);});
-  const gi=g=>{const i=GRADE_ORDER.indexOf(g);return i<0?50:i;};
-  return ks.sort((a,b)=>gi(a)-gi(b));
-}
-function allItems(){const seen={},out=[];gradeKeys().filter(g=>SCHEDULE[g]).forEach(g=>SCHEDULE[g].forEach(it=>{if(!seen[it.id]){seen[it.id]=1;out.push(it);}}));return out;}
+let ALL_LIST=[];            /* 전체 탭 — 탭이 없는 학년 값의 반도 여기에는 나옴 */
+function gradeKeys(){return TAB_ORDER.filter(k=>SCHEDULE[k]&&SCHEDULE[k].length);}
+function allItems(){return ALL_LIST;}
 function setUpdated(iso){
   const d=iso?new Date(iso):null,txt=d&&!isNaN(d)?`${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일 기준`:'';
   document.querySelectorAll('.sched-updated').forEach(el=>{el.textContent=txt||'시간표 확인 중';});
@@ -125,7 +159,7 @@ function renderFilters(){
   const gb=document.getElementById('grade-btns'),sb=document.getElementById('subj-btns');
   if(schedState!=='ok'){gb.innerHTML='';sb.innerHTML='';return;}
   if(curGrade&&curGrade!=='전체'&&!gradeKeys().includes(curGrade))curGrade=null;
-  gb.innerHTML=['전체',...gradeKeys()].map(g=>`<button type="button" class="sf-btn${curGrade===g?' on':''}" data-g="${esc(g)}">${esc(GRADE_LABEL[g]||g)}</button>`).join('');
+  gb.innerHTML=['전체',...gradeKeys()].map(g=>`<button type="button" class="sf-btn${curGrade===g?' on':''}" data-g="${esc(g)}">${esc(gradeLabel(g))}</button>`).join('');
   const subs=[];allItems().forEach(it=>{if(it.subj&&!subs.includes(it.subj))subs.push(it.subj);});
   const so=s=>{const i=SUBJ_ORDER.indexOf(s);return i<0?99:i;};subs.sort((a,b)=>so(a)-so(b));
   if(curSubj!=='전체'&&!subs.includes(curSubj))curSubj='전체';
@@ -141,7 +175,7 @@ function periodText(p){p=String(p).trim();if(/개강|종강|~|∼|-\s*\d.*\d/.te
 /* 반 카드 한 장 — 시간표·강사 상세 공용 */
 function cardHtml(it,o){
   const c=SC_S[it.subj]||{bg:'#f5f5f5',text:'#444',border:'#bbb'},se=SEASON[it.kind];
-  const gt=o.gradeChip?`<span class="d-sg">${esc(it.gradeText)}</span>`:'';
+  const gt=o.gradeChip?`<span class="d-sg">${esc(gradeChipText(it))}</span>`:'';
   const teacher=o.teacher&&it.teacher?`<div class="sc-teacher">${esc(it.teacher)}</div>`:'';
   const extra=(it.period?`<div class="sc-meta">${esc(periodText(it.period))}</div>`:'')+(it.recommend?`<div class="sc-meta"><b>추천</b> ${esc(it.recommend)}</div>`:'');
   return `<div class="s-card${se?' '+se.cls:''}" style="border-left-color:${c.border};${it.status==='마감'?'opacity:.5':''}"><div class="sc-subj" style="color:${c.text}">${esc(it.subj)}${gt}${se?se.badge:''}${badgeOf(it)}</div><div class="sc-class">${esc(it.class_name)}</div>${teacher}${it.time?`<span class="sc-time">${esc(it.time)}</span>`:''}${it.desc?`<div class="sc-desc">${esc(it.desc)}</div>`:''}${extra}</div>`;
@@ -153,7 +187,7 @@ function renderSchedule(){
   if(schedState==='fail'){subjBar.style.display='none';grid.innerHTML='<div class="sched-empty" style="grid-column:1/-1">시간표 준비 중입니다.<br>전화 또는 카카오톡으로 문의해 주세요.</div>';return;}
   if(!curGrade){
     subjBar.style.display='none';
-    grid.innerHTML='<div class="sched-pick"><div class="sp-t">학년을 선택해 주세요.</div><div class="sp-row">'+gradeKeys().map(g=>{const n=(SCHEDULE[g]||[]).filter(i=>i.status!=='마감').length;return `<button type="button" class="sp-card" data-pick="${esc(g)}"><span class="sp-g">${esc(GRADE_LABEL[g]||g)}</span><span class="sp-n">${n?'수업 '+n+'개 →':'학원 문의 →'}</span></button>`;}).join('')+'</div></div>';
+    grid.innerHTML='<div class="sched-pick"><div class="sp-t">학년을 선택해 주세요.</div><div class="sp-row">'+gradeKeys().map(g=>{const n=(SCHEDULE[g]||[]).filter(i=>i.status!=='마감').length;return `<button type="button" class="sp-card" data-pick="${esc(g)}"><span class="sp-g">${esc(gradeLabel(g))}</span><span class="sp-n">${n?'수업 '+n+'개 →':'학원 문의 →'}</span></button>`;}).join('')+'</div></div>';
     grid.querySelectorAll('.sp-card').forEach(c=>c.addEventListener('click',()=>{curGrade=c.dataset.pick;renderSchedule();}));
     return;
   }
