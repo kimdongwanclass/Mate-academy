@@ -187,6 +187,7 @@ function renderSchedule(){
   if(schedState==='fail'){subjBar.style.display='none';grid.innerHTML='<div class="sched-empty" style="grid-column:1/-1">시간표 준비 중입니다.<br>전화 또는 카카오톡으로 문의해 주세요.</div>';return;}
   if(!curGrade){
     subjBar.style.display='none';
+    if(!gradeKeys().length){grid.innerHTML='<div class="sched-empty" style="grid-column:1/-1">현재 안내 중인 수업이 없습니다. 학원으로 문의해 주세요.</div>';return;}
     grid.innerHTML='<div class="sched-pick"><div class="sp-t">학년을 선택해 주세요.</div><div class="sp-row">'+gradeKeys().map(g=>{const n=(SCHEDULE[g]||[]).filter(i=>i.status!=='마감').length;return `<button type="button" class="sp-card" data-pick="${esc(g)}"><span class="sp-g">${esc(gradeLabel(g))}</span><span class="sp-n">${n?'수업 '+n+'개 →':'학원 문의 →'}</span></button>`;}).join('')+'</div></div>';
     grid.querySelectorAll('.sp-card').forEach(c=>c.addEventListener('click',()=>{curGrade=c.dataset.pick;renderSchedule();}));
     return;
