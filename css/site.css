@@ -742,3 +742,15 @@ footer a[href*="blog.naver.com"]{display:inline-flex;align-items:center;min-heig
 .btn-back{min-height:44px;padding-right:8px}
 .d-sec-t{font-size:12px}
 .detail-msg{font-style:normal;color:rgba(255,255,255,.72)}
+
+/* ══ 2026-11-29 모바일 강사진 미리보기: 한 화면에 3명 + 다음 사람 살짝 ══ */
+@media(max-width:768px){.tp-card{flex-basis:clamp(88px,calc((100vw - 92px) / 3),128px)}.tp-row{gap:10px}.tp-name{font-size:15px}.tp-sub{margin-top:8px}}
+
+/* ══ 2026-11-29 강사 프로필 안 수강후기 ══ */
+.d-rv-list{margin-bottom:28px}
+.d-rv-list .blog-links{margin-bottom:0}
+.d-rv{border:1px solid var(--ln);border-left:3px solid var(--dc,var(--or));border-radius:6px;padding:14px 16px;margin-bottom:10px;background:var(--wh)}
+.d-rv-txt{font-size:14px;line-height:1.75;color:var(--t1)}
+.d-rv-who{font-size:12.5px;font-weight:700;color:var(--t2);margin-top:8px}
+.d-rv-who span{font-weight:400;color:var(--t3);margin-left:6px}
+.d-rv-list:empty{margin:0}

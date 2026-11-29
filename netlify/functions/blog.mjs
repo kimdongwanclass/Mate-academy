@@ -6,7 +6,7 @@
    - 아래 BLOGS에 있는 아이디만 허용 (다른 블로그를 대신 읽어 주는 통로가 되지 않게) */
 
 const BLOGS = ['edumate_mokdong', 'yourmate_gimpo'];
-const MAX = 10;
+const MAX = 50;   /* 네이버 RSS가 주는 만큼(최대 50개) — 강사 프로필 자동 연결에 씀 */
 
 const json = (body, status, cache) =>
   new Response(JSON.stringify(body), {

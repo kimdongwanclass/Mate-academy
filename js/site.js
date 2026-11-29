@@ -216,6 +216,42 @@ loadSchedule();
 
 /* Detail */
 const dp=document.getElementById('page-detail');let savedScroll=0;
+/* ── 강사 프로필의 블로그 글·수강후기 ──
+   ① data 파일의 blogLinks(고정) + ② 두 블로그 최근 글 중 제목에 강사 이름이 들어간 글(자동, 새 글 순 최대 6개)
+   제목에 '후기'·'합격수기'가 있으면 '수강후기' 칸, 나머지는 '관련 블로그 링크' 칸에 넣는다.
+   data 파일에 reviews:[{txt:'후기 내용',who:'고3 학부모',det:'수강 과목 : 영어'}]를 적으면 후기 글이 카드로 같이 나온다. */
+const BLOG_IDS=['edumate_mokdong','yourmate_gimpo'],BLOG_POSTS_KEY='blog_posts_all',AUTO_MAX=6;
+let BLOG_POSTS=[],curTeacher=null;
+try{BLOG_POSTS=JSON.parse(localStorage.getItem(BLOG_POSTS_KEY)||'[]')||[];}catch(e){}
+const postNo=u=>{const m=String(u).match(/(\d{9,})\/?(?:[?#].*)?$/);return m?m[1]:String(u);};
+const isReviewTitle=s=>/후기|합격\s*수기/.test(s);
+function teacherLinks(t){
+  const fixed=(t.blogLinks||[]).map(b=>({title:b.title,url:b.url}));
+  const seen=new Set(fixed.map(b=>postNo(b.url)));
+  const auto=BLOG_POSTS.filter(p=>p&&p.title&&p.title.includes(t.name)&&/^https:\/\/(m\.)?blog\.naver\.com\//.test(p.link)&&!seen.has(postNo(p.link))&&seen.add(postNo(p.link)))
+    .sort((a,b)=>new Date(b.date)-new Date(a.date)).slice(0,AUTO_MAX).map(p=>({title:p.title,url:p.link}));
+  return fixed.concat(auto);
+}
+function renderTeacherLinks(t){
+  const all=teacherLinks(t);
+  const btn=b=>`<a href="${esc(b.url)}" target="_blank" rel="noopener" class="blog-link-btn">${esc(b.title)} ↗</a>`;
+  const rv=all.filter(b=>isReviewTitle(b.title)),etc=all.filter(b=>!isReviewTitle(b.title));
+  const cards=(t.reviews||[]).map(r=>`<div class="d-rv"><p class="d-rv-txt">${esc(r.txt)}</p><div class="d-rv-who">${esc(r.who||'')}${r.det?` <span>${esc(r.det)}</span>`:''}</div></div>`).join('');
+  const rt=document.getElementById('d-rv-title'),rb=document.getElementById('d-rv');
+  if(rt&&rb){rt.style.display=(cards||rv.length)?'':'none';rb.innerHTML=cards+(rv.length?`<div class="blog-links">${rv.map(btn).join('')}</div>`:'');}
+  const bt=document.getElementById('d-blog-title'),bl=document.getElementById('d-blog-links');
+  const rest=(rt&&rb)?etc:all;
+  bt.style.display=rest.length?'':'none';bl.innerHTML=rest.map(btn).join('');
+}
+if(location.protocol!=='file:'){
+  Promise.all(BLOG_IDS.map(id=>fetch('/api/blog?id='+id).then(r=>r.ok?r.json():{items:[]}).then(d=>d.items||[]).catch(()=>null)))
+    .then(rs=>{if(rs.every(r=>r===null))return;
+      const fresh=[].concat(...rs.map(r=>r||[]));const got=new Set(fresh.map(p=>postNo(p.link)));
+      /* 한쪽 블로그만 실패했을 때는 저장해 둔 글을 그대로 둠 */
+      BLOG_POSTS=rs.some(r=>r===null)?fresh.concat(BLOG_POSTS.filter(p=>!got.has(postNo(p.link)))):fresh;
+      try{localStorage.setItem(BLOG_POSTS_KEY,JSON.stringify(BLOG_POSTS));}catch(e){}
+      if(curTeacher&&dp.classList.contains('open'))renderTeacherLinks(curTeacher);});
+}
 function openTeacher(idx){
   const t=TEACHERS[idx];const primaryC=SC[BG_SUBJ[t.name]||t.subjects[0]]||SC['국어'];
   {const h=primaryC.avatar.replace('#','');const mix=i=>Math.round(parseInt(h.substr(i,2),16)*.32+17*.68);
@@ -233,9 +269,7 @@ function openTeacher(idx){
    if(rows.length){st.style.display='';sb.innerHTML=rows.map(it=>cardHtml(it,{teacher:it.tnames.length>1,gradeChip:!SEASON[it.kind]})).join('');}
    else{st.style.display='none';sb.innerHTML='';}}
   document.getElementById('d-career').innerHTML=t.careerGroups?t.careerGroups.map(g=>`<div class="d-cr-h">${g.name}</div>`+g.items.map(c=>`<div class="d-cr">${c}</div>`).join('')).join(''):t.career.map(c=>`<div class="d-cr">${c}</div>`).join('');
-  const bt=document.getElementById('d-blog-title');const bl=document.getElementById('d-blog-links');
-  if(t.blogLinks&&t.blogLinks.length){bt.style.display='';bl.innerHTML=t.blogLinks.map(b=>`<a href="${b.url}" target="_blank" rel="noopener" class="blog-link-btn">${b.title} ↗</a>`).join('');}
-  else{bt.style.display='none';bl.innerHTML='';}
+  curTeacher=t;renderTeacherLinks(t);
   const vt=document.getElementById('d-vid-title');const vl=document.getElementById('d-vid-links');
   if(t.videos&&t.videos.length){vt.style.display='';vl.innerHTML=t.videos.map(v=>`<a href="https://youtu.be/${v.id}" target="_blank" rel="noopener" class="vid-card"><span class="vid-th"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"/><span class="vid-play" aria-hidden="true"></span></span><span class="vid-t">${v.title} <span class="vid-yt">YouTube ↗</span></span></a>`).join('');}
   else{vt.style.display='none';vl.innerHTML='';}
