@@ -672,9 +672,9 @@ section[data-tab].tab-on{animation:tabIn .35s ease both}
 .hero-cta .btn-gh{padding:11.5px 22px}
 .hero-team{position:absolute;z-index:1;bottom:0;right:max(36px,calc((100vw - 1160px) / 2 + 36px));width:min(720px,50vw);min-height:0;display:block;pointer-events:none}
 .ht-photo{position:relative;z-index:1;width:100%;height:auto;display:block;animation:ht-in .9s .2s ease-out both}
-.ht-logo{position:absolute;z-index:0;right:-6%;bottom:58%;width:46%;opacity:.12;animation:ht-fade 1.2s .1s ease-out both}
+.ht-logo{position:absolute;z-index:0;right:-6%;bottom:58%;width:46%;opacity:.3;animation:ht-fade 1.2s .1s ease-out both}
 @keyframes ht-in{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
-@keyframes ht-fade{from{opacity:0}to{opacity:.12}}
+@keyframes ht-fade{from{opacity:0}to{opacity:.3}}
 @media(prefers-reduced-motion:reduce){.ht-photo,.ht-logo{animation:none}}
 @media(max-width:768px){
   #hero .hero-in{padding-bottom:0;gap:28px}
