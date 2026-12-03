@@ -5,7 +5,7 @@
 
 ## 이 저장소는
 - 학부모·학생에게 보이는 **공개 홈페이지**. 주소: https://mate4u.netlify.app
-- 화면: `index.html`(메인) · `mokdong.html`(목동관) · `gimpo.html`(김포관) · `allcare.html`(메이트 올케어) · `matelab.html`(메이트랩 소개)
+- 화면: `index.html`(메인) · `mokdong.html`(목동관) · `gimpo.html`(김포관) · `allcare.html`(메이트 올케어) · `matelab.html`(메이트랩 소개) · `winter.html`(겨울방학특강 신청 — 구글 Apps Script 웹앱과 연결)
 - `netlify/functions/` — 네이버 블로그 새 글 자동 연동(`/api/blog`)
 - `robots.txt`·`sitemap.xml`·대표 주소(canonical) — 검색 노출 설정. 페이지를 추가·삭제하면 sitemap도 고친다.
 
