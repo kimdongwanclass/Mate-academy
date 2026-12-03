@@ -775,3 +775,14 @@ footer a[href*="blog.naver.com"]{display:inline-flex;align-items:center;min-heig
 .pp-win .pw-btn{margin-top:26px;align-self:stretch;text-align:center;background:var(--accent);color:#fff;font-size:16px;font-weight:800;padding:15px 16px;border-radius:8px;transition:background .2s}
 .pp-win .pw-btn i{font-style:normal}
 .pp-win:hover .pw-btn{background:var(--accent-dk)}
+
+/* ══ 카카오톡 채널 강조 (2026-12) ══ */
+.btn-kk{font-size:12.5px;font-weight:800;color:#191919;background:#FEE500;display:flex;align-items:center;gap:6px;padding:8px 13px;border-radius:4px;transition:background .2s}
+.btn-kk:hover{background:#F2D600}
+.mob-btn-kk{background:#FEE500;color:#191919;font-size:14px;font-weight:800;padding:14px;border-radius:4px;text-align:center;display:block}
+.ca-rec{display:inline-block;margin-left:4px;font-size:11px;font-weight:800;color:#191919;background:#FEE500;padding:2px 7px;border-radius:99px;vertical-align:1px}
+.cs-action.cs-kakao{border-width:2px;box-shadow:0 4px 18px rgba(60,30,30,.08)}
+@media(max-width:768px){#kk-fab{--kk-b:78px}}
+/* '맨 위로' 화살표는 카톡 상담 버튼 바로 위에 */
+#stb{right:20px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+@media(max-width:768px){#stb{bottom:calc(140px + env(safe-area-inset-bottom,0px))}}
