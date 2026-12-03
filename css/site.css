@@ -782,7 +782,22 @@ footer a[href*="blog.naver.com"]{display:inline-flex;align-items:center;min-heig
 .mob-btn-kk{background:#FEE500;color:#191919;font-size:14px;font-weight:800;padding:14px;border-radius:4px;text-align:center;display:block}
 .ca-rec{display:inline-block;margin-left:4px;font-size:11px;font-weight:800;color:#191919;background:#FEE500;padding:2px 7px;border-radius:99px;vertical-align:1px}
 .cs-action.cs-kakao{border-width:2px;box-shadow:0 4px 18px rgba(60,30,30,.08)}
-@media(max-width:768px){#kk-fab{--kk-b:78px}}
+@media(max-width:768px){#kk-fab,#snow-btn{--kk-b:78px}}
 /* '맨 위로' 화살표는 카톡 상담 버튼 바로 위에 */
 #stb{right:20px;bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 @media(max-width:768px){#stb{bottom:calc(140px + env(safe-area-inset-bottom,0px))}}
+
+/* ══ 겨울방학특강 강조 (2026-12): 주황 배너 + 처음에 깜빡임 ══ */
+.win-bn{background:var(--or);border-bottom:0;box-shadow:0 6px 18px rgba(0,0,0,.18);animation:winFlash 1s ease-in-out 3}
+.win-bn .wrap{min-height:58px}
+.win-bn .wb-tag{background:#fff;color:#C8530F;animation:winBlink .9s steps(2,jump-none) 6}
+.win-bn b{font-size:18px}
+.win-bn .wb-tx{color:rgba(255,255,255,.92)}
+.win-bn .wb-go{background:#111;border-color:#111;color:#fff}
+.win-bn:hover .wb-go{background:#fff;border-color:#fff;color:#111}
+#hero.has-bn{padding-top:calc(104px + 38px)}
+#topbar .tb-b.tb-win{color:#FFD9B8!important;animation:winBlink .9s steps(2,jump-none) 6}
+#topbar .tb-b.tb-win .pip{background:var(--or);box-shadow:0 0 0 3px rgba(232,96,26,.35)}
+@keyframes winBlink{0%{opacity:1}100%{opacity:.25}}
+@keyframes winFlash{0%,100%{filter:none}50%{filter:brightness(1.28)}}
+@media(prefers-reduced-motion:reduce){.win-bn,.win-bn .wb-tag,#topbar .tb-b.tb-win{animation:none}}

@@ -18,11 +18,11 @@
   var box=document.createElement('div');box.id='kk-fab';
   function draw(){
     if(CH[cur]){
-      box.innerHTML='<a id="kk-btn" href="'+CH[cur][1]+'" target="_blank" rel="noopener" aria-label="'+CH[cur][0]+' 카카오톡 채널로 상담하기">'+ICON+'카톡 상담</a>';
+      box.innerHTML='<a id="kk-btn" href="'+CH[cur][1]+'" target="_blank" rel="noopener" aria-label="'+CH[cur][0]+' 카카오톡 채널로 문의하기">'+ICON+'문의하기</a>';
     }else{
       box.innerHTML='<div id="kk-menu" hidden><p>어느 관에 문의하시나요?</p>'
         +['mokdong','gimpo'].map(function(k){return '<a href="'+CH[k][1]+'" target="_blank" rel="noopener">'+CH[k][0]+'<span>카톡 채널 →</span></a>'}).join('')
-        +'</div><button type="button" id="kk-btn" aria-haspopup="true" aria-expanded="false">'+ICON+'카톡 상담</button>';
+        +'</div><button type="button" id="kk-btn" aria-haspopup="true" aria-expanded="false" aria-label="카카오톡 채널로 문의하기">'+ICON+'문의하기</button>';
       var b=box.querySelector('#kk-btn'),m=box.querySelector('#kk-menu');
       b.addEventListener('click',function(e){e.stopPropagation();m.hidden=!m.hidden;b.setAttribute('aria-expanded',String(!m.hidden))});
     }
