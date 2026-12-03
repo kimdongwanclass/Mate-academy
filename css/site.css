@@ -754,3 +754,24 @@ footer a[href*="blog.naver.com"]{display:inline-flex;align-items:center;min-heig
 .d-rv-who{font-size:12.5px;font-weight:700;color:var(--t2);margin-top:8px}
 .d-rv-who span{font-weight:400;color:var(--t3);margin-left:6px}
 .d-rv-list:empty{margin:0}
+
+/* ══ 겨울방학특강: 배너 · 팝업 (2026-12) ══ */
+.win-bn{display:block;position:absolute;left:0;right:0;top:65px;z-index:3;background:rgba(255,255,255,.07);color:#fff;border-bottom:1px solid rgba(255,255,255,.1)}
+#hero.has-bn{padding-top:calc(104px + 34px)}
+.win-bn .wrap{display:flex;align-items:center;gap:12px;min-height:54px;padding-top:8px;padding-bottom:8px}
+.win-bn .wb-tag{flex-shrink:0;font-size:12px;font-weight:800;color:#fff;background:var(--or);padding:4px 10px;border-radius:99px}
+.win-bn b{flex-shrink:0;font-size:16px;font-weight:900;letter-spacing:-.03em}
+.win-bn .wb-tx{flex:1;min-width:0;font-size:14px;color:rgba(255,255,255,.7);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.win-bn .wb-go{flex-shrink:0;font-size:14px;font-weight:800;color:#fff;border:1.5px solid rgba(255,255,255,.4);padding:7px 14px;border-radius:99px;transition:background .2s,border-color .2s}
+.win-bn .wb-go i{font-style:normal;display:inline-block;transition:transform .2s}
+.win-bn:hover .wb-go{background:var(--or);border-color:var(--or)}.win-bn:hover .wb-go i{transform:translateX(3px)}
+@media(max-width:768px){.win-bn .wb-tx{display:none}.win-bn b{flex:1}}
+.pp-box a.pp-win{display:flex;flex-direction:column;align-items:flex-start;background:#111;color:#fff;padding:40px 30px 32px}
+.pp-win .pw-eb{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--or);display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.pp-win .pw-eb::before{content:'';width:20px;height:1.5px;background:var(--or)}
+.pp-win strong{font-size:clamp(32px,9vw,40px);font-weight:900;letter-spacing:-.04em;line-height:1.22}
+.pp-win strong em{font-style:normal;color:var(--or)}
+.pp-win .pw-tx{margin-top:16px;font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.72)}
+.pp-win .pw-btn{margin-top:26px;align-self:stretch;text-align:center;background:var(--accent);color:#fff;font-size:16px;font-weight:800;padding:15px 16px;border-radius:8px;transition:background .2s}
+.pp-win .pw-btn i{font-style:normal}
+.pp-win:hover .pw-btn{background:var(--accent-dk)}

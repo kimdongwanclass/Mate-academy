@@ -1,6 +1,6 @@
 /* 목동관 데이터: 강사·사진 — 내용 수정은 이 파일에서 */
 const BRANCH='mokdong';   /* 시트에서 이 지점 반만 골라 보여 줌 */
-const POPUP_KEY='popup_skip_mokdong';
+const POPUP_KEY='popup_skip_mokdong_winter';
 const PHOTO_DATA={'남매논술팀':'img/teachers/nammae-nonsul.webp',
   '김소진':'img/teachers/kim-sojin.webp','정예진':'img/teachers/jeong-yejin.webp','임한비':'img/teachers/lim-hanbi.webp','윤서은':'img/teachers/yun-seoeun.webp',
   '안호수':'img/teachers/an-hosu.webp','이나경':'img/teachers/lee-nagyeong.webp','박준형':'img/teachers/park-junhyeong.jpg','권세은':'img/teachers/kwon-seeun.webp',
