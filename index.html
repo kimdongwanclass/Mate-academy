@@ -48,7 +48,7 @@ body{font-family:'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;wo
 .half .tx{padding:0 52px;position:relative;z-index:1}
 .half small{font-size:14px;font-weight:700;opacity:.7}.half b{display:block;font-size:56px;font-weight:900;letter-spacing:-.05em;line-height:1.1;margin:4px 0 6px}
 .half i{font-style:normal;font-size:16px;font-weight:800;color:#FFB98F}.half .inf{font-size:14px;opacity:.75;line-height:1.75;margin-top:12px}
-.half .go{display:inline-flex;align-items:center;gap:6px;margin-top:18px;background:#fff;color:var(--c);font-weight:900;font-size:15px;padding:12px 22px;border-radius:99px;transition:background .3s,color .3s,padding .3s}
+.half .go{display:inline-flex;align-items:center;gap:6px;margin-top:18px;background:#fff;color:var(--c);font-weight:900;font-size:15px;padding:12px 22px;border-radius:8px;transition:background .3s,color .3s,padding .3s}
 .half .go em{font-style:normal;display:inline-block;transition:transform .3s}
 .half:hover .go{background:#E8601A;color:#fff;padding-right:28px}.half:hover .go em{transform:translateX(5px)}
 .half .team{position:relative;z-index:1;margin-top:28px}
@@ -67,7 +67,7 @@ body{font-family:'Noto Sans KR',sans-serif;-webkit-font-smoothing:antialiased;wo
 
 .exs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 .ex{position:relative;display:flex;flex-direction:column;background:#fff;border-radius:16px;padding:26px 24px 22px;overflow:hidden;border:1px solid #E6E6E2;transition:transform .2s,box-shadow .2s}
-.ex:hover{transform:translateY(-3px);box-shadow:0 12px 26px rgba(0,0,0,.07)}
+.ex:hover{transform:none;box-shadow:0 12px 26px rgba(0,0,0,.07)}
 .ex::after{content:'';position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c)}
 .ex-ic{color:var(--c);width:44px;height:44px;margin-bottom:12px}.ex-ic svg{width:44px;height:44px}.ex.care .ex-ic{color:#0E1B2C}
 .ex.care,.ex.lab{padding-right:132px}
@@ -83,7 +83,7 @@ footer{margin-top:44px;background:#111;color:rgba(255,255,255,.55);padding:22px 
 <style>/* 2026-11-22 다듬기: 누를 곳·작은 글씨·올케어 모집 배지 */
 footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 .ex-who i{font-size:12px}
-.ex-badge{display:inline-block;vertical-align:middle;margin-left:6px;font-size:12px;font-weight:800;letter-spacing:0;color:#fff;background:#E8601A;padding:3px 8px;border-radius:99px;position:relative;top:-2px}
+.ex-badge{display:inline-block;vertical-align:middle;margin-left:6px;font-size:12px;font-weight:800;letter-spacing:0;color:#fff;background:#E8601A;padding:3px 8px;border-radius:8px;position:relative;top:-2px}
 </style>
 <style>/* 2026-12 겨울방학특강 배너 */
 .winbn{display:block;background:#E8601A;color:#fff;animation:winFlash 1s ease-in-out 3}
@@ -91,10 +91,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px;padding:0 4px}
 @keyframes winFlash{0%,100%{filter:none}50%{filter:brightness(1.28)}}
 @media(prefers-reduced-motion:reduce){.winbn,.winbn .wb-tag{animation:none!important}}
 .winbn .wrap{max-width:1240px;display:flex;align-items:center;gap:12px;min-height:58px;padding-top:9px;padding-bottom:9px}
-.winbn .wb-tag{animation:winBlink .9s steps(2,jump-none) 6;flex-shrink:0;font-size:12px;font-weight:800;color:#C8530F;background:#fff;padding:4px 10px;border-radius:99px}
+.winbn .wb-tag{animation:winBlink .9s steps(2,jump-none) 6;flex-shrink:0;font-size:12px;font-weight:800;color:#C8530F;background:#fff;padding:4px 10px;border-radius:8px}
 .winbn b{flex-shrink:0;font-size:17px;font-weight:900;letter-spacing:-.03em}
 .winbn .wb-tx{flex:1;min-width:0;font-size:14px;color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.winbn .wb-go{flex-shrink:0;font-size:14px;font-weight:800;color:#fff;background:#111;padding:9px 16px;border-radius:99px;transition:background .2s}
+.winbn .wb-go{flex-shrink:0;font-size:14px;font-weight:800;color:#fff;background:#111;padding:9px 16px;border-radius:8px;transition:background .2s}
 .winbn:hover .wb-go{background:#fff;color:#111}
 @media(max-width:720px){.winbn .wb-tx{display:none}.winbn b{flex:1}}
 </style>

@@ -6,7 +6,7 @@
   try{var v=localStorage.getItem(KEY);on=v===null?!(window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches):v==='1'}catch(e){on=true}
   var st=document.createElement('style');
   st.textContent='#snow-cv{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1900}'
-    +'#snow-btn{position:fixed;left:16px;bottom:calc(var(--kk-b,18px) + env(safe-area-inset-bottom,0px));z-index:690;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 12px;border-radius:99px;border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.94);color:#234;font:700 13px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.16)}'
+    +'#snow-btn{position:fixed;left:16px;bottom:calc(var(--kk-b,18px) + env(safe-area-inset-bottom,0px));z-index:690;display:flex;align-items:center;gap:6px;height:44px;padding:0 14px 0 12px;border-radius:8px;border:1px solid rgba(0,0,0,.1);background:rgba(255,255,255,.94);color:#234;font:700 13px/1 inherit;font-family:inherit;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.16)}'
     +'#snow-btn i{font-style:normal;font-size:17px;color:#4A90D9}#snow-btn.off{color:#888}#snow-btn.off i{color:#AAA}'
     +'@media print{#snow-cv,#snow-btn{display:none}}';
   document.head.appendChild(st);
