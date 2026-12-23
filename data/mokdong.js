@@ -7,7 +7,7 @@ const PHOTO_DATA={'남매논술팀':'img/teachers/nammae-nonsul.webp',
   '김동률':'img/teachers/kim-dongryul.webp','최예빈':'img/teachers/choi-yebin.webp','김경민':'img/teachers/kim-gyeongmin.webp','이승민':'img/teachers/lee-seungmin.webp',
   '정다혜':'img/teachers/jeong-dahye.webp','정지애':'img/teachers/jeong-jiae.jpg','김동완':'img/teachers/kim-dongwan.webp',
   '정아린':'img/teachers/jeong-arin.webp',
-  '주윤겸':'img/teachers/ju-yungyeom.webp'
+  '주윤겸':'img/teachers/ju-yungyeom.webp','유현우':'img/teachers/yu-hyeonwoo.webp'
 };
 /* Subject colors — clearly distinct */
 const SC={
