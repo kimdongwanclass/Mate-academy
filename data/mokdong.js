@@ -64,7 +64,7 @@ const TEACHERS=[
    msg:'영어를 마스터하는 가장 빠르고 정확한 방법',tags:[],
    career:['메이트학원 영어과 강사'],
    subjects_teach:['수능 영어','내신 영어','클리닉'],target:'고1·2·3',blogLinks:[]},
-  {name:'김동률',hidden:true,/* 2026-11-13 원장님 요청으로 잠시 숨김 — 지우면 다시 보임 */filters:['영어'],role:null,subjects:['영어'],
+  {name:'김동률',filters:['영어'],role:null,subjects:['영어'],
    msg:'눈이 아니라 머리로 읽는 영어',tags:['연세대 영어영문학','MATE VOCA'],
    career:['메이트학원 영어과 강사','메이트학원 영단어교재 &lt;MATE VOCA&gt; 집필','연세대학교 영어영문학과'],
    subjects_teach:['수능 영어','내신 영어'],target:'예비고1·고1·2·3',blogLinks:[]},

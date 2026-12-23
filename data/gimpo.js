@@ -62,10 +62,10 @@ const TEACHERS=[
    msg:'영어, 본질에 실전을 더하다',tags:['연세대 영어영문학'],
    career:['메이트학원 영어과 강사','연세대학교 영어영문학과','前) 경기 S학원 고등 영어 전임강사'],
    subjects_teach:['수능 영어','내신 영어'],target:'고1·2·3 / N수',blogLinks:[]},
-  {name:'주윤겸',filters:['과학'],role:null,subjects:['과학'],
+  {name:'주윤겸',hidden:true,/* 2026-12-23 원장님 요청으로 숨김 — 지우면 다시 보임 */filters:['과학'],role:null,subjects:['과학'],
    msg:'대치동이 인정한 강의력',tags:['연세대 화학','대성마이맥 스타강사코리아4 입상','대치두각학원'],
    career:['메이트학원 과학과 강사','연세대학교 화학과','대성마이맥 스타강사코리아4 과학과 입상','現) 대치 두각학원, 분당 두각학원, 중계 명인학원','現) 강남대성학원 윈터스쿨, 두각학원 썸머/윈터스쿨'],
-   subjects_teach:['수능 과학','내신 과학'],target:'고1·2·3 / N수',videos:[{title:'[두각학원] 주윤겸T 통합과학 설명회 영상 (2026년)',id:'XZ_AV6-kN4k'},{title:'[두각학원] 주윤겸T의 통합과학 암기팁 대방출',id:'SuQIYhtWcQg'}],blogLinks:[{title:'2027 겨울방학 특강 : 통합과학 9주 완성',url:'https://blog.naver.com/yourmate_gimpo/224452723821'}]},
+   subjects_teach:['수능 과학','내신 과학'],target:'고1·2·3 / N수',videos:[{title:'[두각학원] 주윤겸T 통합과학 설명회 영상 (2026년)',id:'XZ_AV6-kN4k'},{title:'[두각학원] 주윤겸T의 통합과학 암기팁 대방출',id:'SuQIYhtWcQg'}],blogLinks:[]},
   {name:'남매논술팀',team:true,filters:['논술'],role:null,subjects:['논술'],
    msg:'네 번의 합격이 말해주는 인문논술의 정답',tags:['김동완 · 김소진','연세대 국어국문학'],
    career:[],careerGroups:[

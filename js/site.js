@@ -30,6 +30,8 @@ function renderTeachers(filter){
   }).join('');
 }
 renderTeachers('전체');
+/* 보이는 강사가 없는 과목 버튼은 숨김 — 강사를 다시 켜면 버튼도 자동으로 보임 */
+document.querySelectorAll('.t-filter-btn').forEach(b=>{if(b.dataset.f!=='전체'&&!TEACHERS.some(t=>t.filters.includes(b.dataset.f)))b.style.display='none';});
 /* 강사진 미리보기(탭 밖, 항상 보임) — 2026-11-22 */
 (function(){const row=document.getElementById('tp-row');if(!row)return;
   row.innerHTML=TEACHERS.map((t,idx)=>{const c=SC[t.subjects[0]]||SC['국어'];const ps=PHOTO_DATA[t.name]||'';
