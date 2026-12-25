@@ -271,6 +271,8 @@ function openTeacher(idx){
    if(rows.length){st.style.display='';sb.innerHTML=rows.map(it=>cardHtml(it,{teacher:it.tnames.length>1,gradeChip:!SEASON[it.kind]})).join('');}
    else{st.style.display='none';sb.innerHTML='';}}
   document.getElementById('d-career').innerHTML=t.careerGroups?t.careerGroups.map(g=>`<div class="d-cr-h">${g.name}</div>`+g.items.map(c=>`<div class="d-cr">${c}</div>`).join('')).join(''):t.career.map(c=>`<div class="d-cr">${c}</div>`).join('');
+  {const ct=document.getElementById('d-cls-title'),cl=document.getElementById('d-cls'),cs=t.classes||[];
+   if(ct&&cl){ct.style.display=cs.length?'':'none';cl.style.display=cs.length?'':'none';cl.innerHTML=cs.map(c=>`<div class="d-cr">${c}</div>`).join('');}}
   curTeacher=t;renderTeacherLinks(t);
   const vt=document.getElementById('d-vid-title');const vl=document.getElementById('d-vid-links');
   if(t.videos&&t.videos.length){vt.style.display='';vl.innerHTML=t.videos.map(v=>`<a href="https://youtu.be/${v.id}" target="_blank" rel="noopener" class="vid-card"><span class="vid-th"><img src="https://i.ytimg.com/vi/${v.id}/hqdefault.jpg" alt="" loading="lazy"/><span class="vid-play" aria-hidden="true"></span></span><span class="vid-t">${v.title} <span class="vid-yt">YouTube ↗</span></span></a>`).join('');}

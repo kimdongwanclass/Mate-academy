@@ -20,6 +20,7 @@ const SC={
   '면접·컨설팅':{bg:'#E4E9F1',text:'#1E293B',avatar:'#334155'},
 };
 
+/* classes:['…'] 를 적은 강사만 프로필에 '담당 수업' 칸이 보임 (2026-12-26) */
 const TEACHERS=[
   {name:'김소진',filters:['국어'],role:null,subjects:['국어'],
    msg:'글을 제대로 읽는 전공자의 눈',tags:['부원장','연세대 국어국문학','국어 전임'],
@@ -54,7 +55,8 @@ const TEACHERS=[
   {name:'최예빈',filters:['영어'],role:null,subjects:['영어'],
    msg:'전략 과목을 대하는 가장 전략적인 방법',tags:['영어 전임'],
    career:['메이트학원 영어과 전임강사','동두천외국어고등학교 졸업','前) 경기 C학원'],
-   subjects_teach:['수능 영어','내신 영어'],target:'고1·2·3',blogLinks:[]},
+   subjects_teach:['수능 영어','내신 영어'],target:'고1·2·3 / N수',
+   classes:['수능 영어 · 내신 영어','대상: 고1·2·3 / N수'],blogLinks:[]},
   {name:'권세은',filters:['영어'],role:null,subjects:['영어'],
    msg:'감이 아니라 구조로 보는 영어',tags:['영어 전임','과외어플 전국 상위 0.2%'],
    career:['메이트학원 영어과 전임강사','과외어플 전국 상위 0.2%','목동초등학교 · 목동중학교 · 진명여고 졸업'],
@@ -71,7 +73,8 @@ const TEACHERS=[
   {name:'김경민',filters:['사회'],role:null,subjects:['사회'],
    msg:'티칭과 코칭으로 사회의 정답',tags:['과외어플 전국 상위 0.2%','2026년 이투스북 연간검토단'],
    career:['메이트학원 사회과 강사','과외어플 전국 상위 0.2%','2026년 이투스북 연간검토단'],
-   subjects_teach:['통합사회'],target:'고1',blogLinks:[{title:'[후기] 통합사회 김경민T 수강후기',url:'https://blog.naver.com/edumate_mokdong/224215404135'}]},
+   subjects_teach:['통합사회(고1)','현대사회와 윤리(고2)','윤리와 사상(고2)','인문학과 윤리(고2)','수능 통합사회(고3·N수)'],target:'고1·2·3 / N수',
+   classes:['고1: 통합사회','고2: 현대사회와 윤리 · 윤리와 사상 · 인문학과 윤리','고3 / N수: 수능 통합사회'],blogLinks:[{title:'[후기] 통합사회 김경민T 수강후기',url:'https://blog.naver.com/edumate_mokdong/224215404135'}]},
   {name:'남매논술팀',team:true,filters:['논술'],role:null,subjects:['논술'],
    msg:'네 번의 합격이 말해주는 인문논술의 정답',tags:['김동완 · 김소진','연세대 국어국문학'],
    career:[],careerGroups:[
