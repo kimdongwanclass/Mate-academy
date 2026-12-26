@@ -424,7 +424,9 @@ body.is-done #ft{padding-bottom:22px}
   /* 신청 목록에서 아예 빼는 과목(안내 없이 숨김): 관 → 과목 번호 */
   var HIDE={'김포':{'5':1}};
   /* 신청 목록에서 빼는 특강 하나하나: 반ID (폐강) */
-  var HIDE_ID={'MW-3-02':1};
+  var HIDE_ID={'MW-3-02':1,'MW-4-03':1};
+  /* 특강 이름을 안내 이미지·시간표와 똑같이 맞춤: 반ID → 이름 */
+  var TITLE_ID={'GW-3-01':'예비고1·2를 위한 수능 영어 실전 훈련 6주'};
   var SUBJ={'1':['국어','#9A6200'],'2':['수학','#4A7A12'],'3':['영어','#C22B6B'],'4':['사회','#6B3FA8'],'5':['과학','#1A76A8'],'6':['논술','#2F558C']};
   function subjOf(id){var m=/^[A-Za-z]+-(\d+)-/.exec(String(id));return (m&&SUBJ[m[1]])?{k:+m[1],name:SUBJ[m[1]][0],color:SUBJ[m[1]][1]}:{k:99,name:'',color:''}}
 
@@ -460,13 +462,13 @@ body.is-done #ft{padding-bottom:22px}
       if(sj.color)lab.style.setProperty('--sc',sj.color);
       var cb=document.createElement('input');cb.type='checkbox';cb.value=id;cb.checked=!!picked[id];
       cb.addEventListener('change',function(){
-        if(cb.checked)picked[id]=fmtTitle(c.title)||id;else delete picked[id];
+        if(cb.checked)picked[id]=TITLE_ID[id]||fmtTitle(c.title)||id;else delete picked[id];
         lab.classList.toggle('on',cb.checked);updateBar();hideMsg();
       });
       var bx=el('span','box');bx.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
       var body=el('div');
       if(sj.name)body.appendChild(el('span','sj',sj.name));
-      body.appendChild(el('div','cl-t',fmtTitle(c.title)));
+      body.appendChild(el('div','cl-t',TITLE_ID[id]||fmtTitle(c.title)));
       var dl=el('dl','cl-m');
       [['강사',(c.teacher?c.teacher+' 선생님':'-')],['요일',fmtDay(c.day)||'-'],['시간',fmtTime(c.time)||'-'],['수강료',fmtPrice(c.price,c,sj),'price']].forEach(function(r){
         dl.appendChild(el('dt',null,r[0]));dl.appendChild(el('dd',r[2]||null,r[1]));

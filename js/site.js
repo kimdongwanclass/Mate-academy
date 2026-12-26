@@ -167,9 +167,12 @@ function renderFilters(){
   if(curSubj!=='전체'&&!subs.includes(curSubj))curSubj='전체';
   sb.innerHTML=['전체',...subs].map(s=>`<button type="button" class="ss-btn ${esc(s)}${curSubj===s?' on':''}" data-s="${esc(s)}">${esc(s)}</button>`).join('');
 }
+/* 배지 (원장님 결정 2026-12-26): 개강예정은 '개강 예정' 대신 개강일만('1/22(금) 개강'), 날짜가 없으면 배지 없음.
+   개강대기는 언제든 시작할 수 있는 반이라 진행중과 똑같이 보인다 */
+const openDay=it=>{const p=String(it.period||'').trim();return it.status==='개강예정'&&p.length<=14&&/개강$/.test(p)?p:'';};
 function badgeOf(it){
   if(it.status==='마감')return '<span class="sc-badge">마감</span>';
-  if(['개강예정','개강대기','미정'].includes(it.status))return '<span class="sc-badge sc-new">개강 예정</span>';
+  if(openDay(it))return `<span class="sc-badge sc-new">${esc(openDay(it))}</span>`;
   return '';
 }
 /* 개강·종강 칸: '기간' 머리말 없이 표시. 날짜 하나만 있으면 뒤에 '개강'을 붙인다 */
@@ -179,7 +182,7 @@ function cardHtml(it,o){
   const c=SC_S[it.subj]||{bg:'#f5f5f5',text:'#444',border:'#bbb'},se=SEASON[it.kind];
   const gt=o.gradeChip?`<span class="d-sg">${esc(gradeChipText(it))}</span>`:'';
   const teacher=o.teacher&&it.teacher?`<div class="sc-teacher">${esc(it.teacher)}</div>`:'';
-  const extra=(it.period?`<div class="sc-meta">${esc(periodText(it.period))}</div>`:'')+(it.recommend?`<div class="sc-meta"><b>추천</b> ${esc(it.recommend)}</div>`:'');
+  const extra=(it.period&&!openDay(it)?`<div class="sc-meta">${esc(periodText(it.period))}</div>`:'')+(it.recommend?`<div class="sc-meta"><b>추천</b> ${esc(it.recommend)}</div>`:'');
   return `<div class="s-card${se?' '+se.cls:''}" style="border-left-color:${c.border};${it.status==='마감'?'opacity:.5':''}"><div class="sc-subj" style="color:${c.text}">${esc(it.subj)}${gt}${se?se.badge:''}${badgeOf(it)}</div><div class="sc-class">${esc(it.class_name)}</div>${teacher}${it.time?`<span class="sc-time">${esc(it.time)}</span>`:''}${it.desc?`<div class="sc-desc">${esc(it.desc)}</div>`:''}${extra}</div>`;
 }
 function renderSchedule(){
