@@ -33,7 +33,8 @@
 메인 카드 마크    mokdong-mark.png / gimpo-mark.png / matelab-mark.png
 
 [올케어] img/allcare/
-주간 학습 플래너  planner-front.jpg (앞면) / planner-back.jpg (뒷면)
+플래너 앱 화면    app-today.webp / app-week.webp / app-daily.webp / app-rank.webp  (예시 학생 화면, 780x1560)
+종이 플래너(현재 홈페이지에 안 나옴)  planner-front.jpg (앞면) / planner-back.jpg (뒷면)
 피드백 사례       feedback-1.jpg ~ feedback-6.jpg (순서대로)
 
 [카톡 공유 미리보기] img/

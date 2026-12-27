@@ -337,6 +337,18 @@ section[id]{scroll-margin-top:70px}
 .sec-label{font-size:12px}
 .hero-eyebrow{font-size:12px}
 </style>
+<style>/* 2026-12-28 플래너 앱 소개 */
+.app-row{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.app-row .zoom{display:block;width:100%;padding:0;border:1px solid var(--ln);border-radius:8px;overflow:hidden;background:#fff;cursor:zoom-in}
+.app-row img{width:100%;height:auto;display:block}
+.app-row figcaption{font-size:15px;line-height:1.65;color:var(--t3);margin-top:14px}.app-row figcaption b{display:block;font-size:19px;color:var(--t1);margin-bottom:2px}
+.app-ex{font-size:13px;color:var(--t3);margin-top:16px}
+.app-care{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-top:40px;padding-top:32px;border-top:1px solid var(--ln)}
+.app-care h3{font-size:22px;font-weight:800;margin-bottom:14px}
+.app-rep{background:var(--nv);color:#fff;border-radius:8px;padding:24px}.app-rep>b{font-size:18px}
+.app-rep dl>div{display:grid;grid-template-columns:104px 1fr;gap:12px;font-size:15px;line-height:1.6;padding:10px 0;border-top:1px solid rgba(255,255,255,.15)}.app-rep dl{margin-top:14px}.app-rep dt{color:var(--gd);font-weight:700}
+@media(max-width:768px){.app-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:0 20px 6px;scroll-padding:0 20px}.app-row figure{flex:0 0 72%;scroll-snap-align:start}.app-care{grid-template-columns:1fr;gap:28px;margin-top:28px}.app-rep{padding:20px}.app-rep dl>div{grid-template-columns:92px 1fr}}
+</style>
 </head>
 <body>
 
@@ -360,7 +372,7 @@ section[id]{scroll-margin-top:70px}
     <div><div class="hd-logo-t">MATE ALL<span>-</span>CARE</div><div class="hd-logo-s">메이트학원 · 메이트 올케어 프로그램</div></div>
   </a>
   <nav class="hd-nav">
-    <a href="#program">필요한 이유</a><a href="#system">두 가지 강점</a><a href="#weekly">운영 방식</a><a href="#planner">학습 플래너</a><a href="#feedback">피드백 사례</a><a href="#target">대상·신청</a><a href="#notice">모집 안내문</a><a href="#faq">FAQ</a>
+    <a href="#program">필요한 이유</a><a href="#system">두 가지 강점</a><a href="#weekly">운영 방식</a><a href="#planner">플래너 앱</a><a href="#feedback">피드백 사례</a><a href="#target">대상·신청</a><a href="#notice">모집 안내문</a><a href="#faq">FAQ</a>
   </nav>
   <a href="#apply" class="btn-cta only-open">1기 신청</a><a href="#apply" class="btn-cta only-closed">상담 문의</a>
 </div></div></header>
@@ -405,7 +417,7 @@ section[id]{scroll-margin-top:70px}
     <h2 class="sec-h2">올케어의<br/><em>두 가지 강점</em></h2>
     <ul class="sys-list">
       <li><div class="sys-ic">1</div><div><b>과목 간 조율</b><span>담임 컨설턴트가 국어·수학·영어 담당 선생님과 학생별로 협의합니다. 학생의 입시 방향과 현재 상태에 맞춰 각 과목을 어느 시기에, 얼마나, 어느 부분에 집중해야 하는지 확인하고 조정합니다.</span></div></li>
-      <li><div class="sys-ic">2</div><div><b>꾸준한 생활 관리</b><span>세 과목을 함께 수강하는 학생은 주 4회 이상 학원에 옵니다. 자주 만나기 때문에 학습 습관과 생활 흐름을 가까이에서 살필 수 있습니다.</span></div></li>
+      <li><div class="sys-ic">2</div><div><b>꾸준한 생활 관리</b><span>세 과목을 함께 수강하는 학생은 주 4회 이상 학원에 옵니다. 자주 만나고, 학원 밖에서 공부한 시간은 플래너 앱 기록으로 봅니다. 그래서 학습 습관과 생활 흐름을 가까이에서 살필 수 있습니다.</span></div></li>
     </ul>
   </div>
   <div class="sys-fig">
@@ -459,35 +471,45 @@ section[id]{scroll-margin-top:70px}
     <h2 class="sec-h2">이렇게<br/><em>운영합니다</em></h2>
   </div>
   <div class="ops">
-    <div class="op"><div class="op-n">01</div><b>학습 플래너</b><span>학생이 직접 플래너를 쓰고, 담임 컨설턴트가 점검합니다.</span></div>
+    <div class="op"><div class="op-n">01</div><b>플래너 앱</b><span>학생이 휴대폰으로 계획과 공부시간을 매일 기록하고, 담임 컨설턴트가 확인합니다.</span></div>
     <div class="op"><div class="op-n">02</div><b>정기 미팅</b><span>방학 중에는 주 1회, 학기 중에는 격주로 1:1 미팅을 합니다. (회당 약 20분)</span></div>
     <div class="op hl"><div class="op-n">03</div><b>강사 협의</b><span>담임 컨설턴트가 세 과목 선생님과 학생별로 협의해서 과목 간 균형을 맞춥니다.</span></div>
-    <div class="op"><div class="op-n">04</div><b>학부모 피드백 카드</b><span>미팅 내용을 정리한 피드백 카드를 학부모님께 보내 드립니다.</span></div>
+    <div class="op"><div class="op-n">04</div><b>학부모 피드백 카드</b><span>미팅 내용과 플래너 앱 기록을 정리한 피드백 카드를 학부모님께 보내 드립니다.</span></div>
   </div>
   <div class="ops-info">
     <div><small>운영 주기</small><b>기수제 · 연 3기수</b><span>겨울방학 / 1학기 / 여름방학·2학기</span></div>
     <div><small>비용</small><b>무료</b><span>세 과목 수강생 전용 혜택</span></div>
-    <div class="gd"><small>1기 안내</small><b>담임 컨설턴트: 원장 김동완</b><span>미팅 요일: 김포관 토요일 · 목동관 일요일</span></div>
+    <div class="gd"><small>1기 안내</small><b>담임 컨설턴트: 원장 김동완</b><span>미팅 요일: 목동관 일요일 · 김포관 토요일</span></div>
   </div>
 </div></section>
 
-<!-- PLANNER -->
+<!-- PLANNER (올케어 플래너 앱 — 화면 사진은 앱의 '예시 학생' 화면. 앱 주소는 여기 적지 않음) -->
 <section id="planner" class="sec gray"><div class="wrap">
   <div class="sec-head">
-    <div class="sec-label">Weekly planner</div>
-    <h2 class="sec-h2">올케어 전용<br/><em>주간 학습 플래너</em></h2>
-    <p class="sec-desc">앞면에는 한 주의 계획을, 뒷면에는 돌아보기와 담임 점검을 기록합니다. 옆으로 넘겨 보고, 가운데 이미지를 누르면 크게 볼 수 있어요.</p>
+    <div class="sec-label">매일 쓰는 기록</div>
+    <h2 class="sec-h2">올케어 학생 전용<br/><em>플래너 앱</em></h2>
+    <p class="sec-desc">종이 플래너 대신 휴대폰으로 매일 기록합니다. 학생이 남긴 기록을 담임 컨설턴트가 확인하고, 미팅에서 다음 계획을 함께 세웁니다. 화면을 누르면 크게 볼 수 있어요.</p>
   </div>
-  <div class="cf cf-planner" id="cf-planner">
-    <div class="cf-stage">
-      <button type="button" class="cf-item zoom" data-g="planner" aria-label="플래너 앞면"><img src="img/allcare/planner-front.jpg" alt="주간 학습 플래너 앞면: 이번 주 목표, 주요 일정, 과목별 주간 계획, 요일별 할 일 체크" loading="lazy"/></button>
-      <button type="button" class="cf-item zoom" data-g="planner" aria-label="플래너 뒷면"><img src="img/allcare/planner-back.jpg" alt="주간 학습 플래너 뒷면: 학생 돌아보기와 담임 점검, 학생·담임·학부모 확인 서명" loading="lazy"/></button>
+  <div class="app-row">
+    <figure><button type="button" class="zoom" data-g="planner" aria-label="오늘 화면 크게 보기"><img src="img/allcare/app-today.webp" alt="플래너 앱 오늘 화면: 순공 타이머와 오늘 할 일" loading="lazy" width="780" height="1560"/></button><figcaption><b>오늘</b>과목을 고르고 순공 타이머를 켜요. 오늘 할 일은 1·2·3순위로 정리하고, 담임이 넣어 준 할 일도 여기에 떠요.</figcaption></figure>
+    <figure><button type="button" class="zoom" data-g="planner" aria-label="주간 화면 크게 보기"><img src="img/allcare/app-week.webp" alt="플래너 앱 주간 화면: 요일별 계획과 하루 공부시간" loading="lazy" width="780" height="1560"/></button><figcaption><b>주간</b>이번 주 목표와 요일별 계획을 세우고, 날마다 과목별로 얼마나 공부했는지 색 띠로 확인해요.</figcaption></figure>
+    <figure><button type="button" class="zoom" data-g="planner" aria-label="오늘의 하나 화면 크게 보기"><img src="img/allcare/app-daily.webp" alt="플래너 앱 오늘의 하나 화면: 오늘의 개념과 오늘의 문제" loading="lazy" width="780" height="1560"/></button><figcaption><b>오늘의 하나</b>국어 개념, 수학 문제 풀이, 영어 단어를 하루에 하나씩 남겨요. 쌓이면 나만의 노트와 단어장이 돼요.</figcaption></figure>
+    <figure><button type="button" class="zoom" data-g="planner" aria-label="통계 화면 크게 보기"><img src="img/allcare/app-rank.webp" alt="플래너 앱 통계 화면: 날짜별 공부시간 그래프와 순공 랭킹" loading="lazy" width="780" height="1560"/></button><figcaption><b>통계</b>과목별 공부시간과 순공 랭킹을 봐요. 랭킹에 다른 학생은 별명으로만 나와요.</figcaption></figure>
+  </div>
+  <p class="app-ex">예시 학생으로 만든 화면이에요. 실제 학생의 기록이 아닙니다.</p>
+  <div class="app-care">
+    <div>
+      <h3>담임은 이렇게 봅니다</h3>
+      <ul class="ac-notes">
+        <li>과목별 순공 시간과 할 일을 얼마나 해냈는지 확인합니다.</li>
+        <li>해야 할 공부를 학생의 할 일에 직접 넣어 줍니다.</li>
+        <li>학생이 적은 컨디션과 한 줄 일기를 읽고, 앱에 한마디를 남깁니다.</li>
+        <li>한 주 기록을 주간 리포트로 정리해 미팅과 피드백에 씁니다.</li>
+      </ul>
     </div>
-    <div class="cf-cap"></div>
-    <div class="cf-nav">
-      <button type="button" class="cf-btn cf-prev" aria-label="이전">‹</button>
-      <div class="cf-dots"><button type="button" class="cf-dot" aria-label="앞면"></button><button type="button" class="cf-dot" aria-label="뒷면"></button></div>
-      <button type="button" class="cf-btn cf-next" aria-label="다음">›</button>
+    <div class="app-rep">
+      <b>주간 리포트 예시</b>
+      <dl><div><dt>순공 시간</dt><dd>26시간 15분 (하루 평균 3시간 45분)</dd></div><div><dt>강의 수강</dt><dd>3시간 50분</dd></div><div><dt>과목별</dt><dd>국어 9시간 25분 · 수학 11시간 · 영어 5시간 50분</dd></div><div><dt>할 일 이행률</dt><dd>84% (16/19)</dd></div><div><dt>담임 한마디</dt><dd>이번 주 수학 인강 진도가 좋아요. 국어 문학은 하루 한 세트씩 꾸준히 가 봐요.</dd></div></dl>
     </div>
   </div>
 </div></section>
@@ -569,6 +591,8 @@ section[id]{scroll-margin-top:70px}
     <details><summary>한 과목은 다른 학원에 다니는데 신청할 수 없나요?</summary><p>올케어는 담임 컨설턴트가 과목 선생님과 직접 협의해야 운영되는 프로그램입니다. 세 과목 선생님이 모두 학원 안에 있어야 조율할 수 있어서, 세 과목 수강생을 대상으로 합니다.</p></details>
     <details><summary>성적이 오르나요?</summary><p>결과를 약속드리는 프로그램이 아닙니다. 대신 계획, 실행, 과목 간 균형을 정기적으로 점검하고, 그 과정을 피드백 카드로 투명하게 보여 드립니다.</p></details>
     <details><summary>비용이 있나요?</summary><p>없습니다. 세 과목을 함께 수강하는 학생께 드리는 무료 혜택입니다.</p></details>
+    <details><summary>플래너 앱은 어떻게 쓰나요?</summary><p>담임 컨설턴트가 학생마다 아이디와 비밀번호를 만들어 드립니다. 휴대폰 인터넷에서 바로 열려서 따로 설치하지 않아도 되고, 한 번 로그인하면 그 휴대폰에서는 계속 로그인되어 있습니다.</p></details>
+    <details><summary>공부 기록이 다른 학생에게 보이나요?</summary><p>순공 랭킹에는 별명과 아이콘, 공부시간만 나옵니다. 할 일, 컨디션, 한 줄 일기는 학생 본인과 담임만 볼 수 있습니다.</p></details>
     <details><summary>과목 질문도 올케어 미팅에서 하면 되나요?</summary><p>과목 내용 질문은 각 과목 수업과 클리닉에서 다룹니다. 올케어 미팅은 계획과 균형, 생활 관리를 위한 시간입니다.</p></details>
     <details><summary>예체능 학생도 신청할 수 있나요?</summary><p>네. 예체능 계열 학생은 국어·영어·사회 세 과목을 수강하면 신청할 수 있습니다.</p></details>
   </div>
@@ -653,7 +677,6 @@ function initCF(root,CAP){
   stage.addEventListener('pointercancel',function(){sx=null;moved=false;});
   window.addEventListener('resize',lay);lay();
 }
-initCF(document.getElementById('cf-planner'),[['앞면','이번 주 목표 · 과목별 계획 · 요일별 할 일'],['뒷면','돌아보기 · 담임 점검 · 확인 서명']]);
 initCF(document.getElementById('cf'),[['표지','과목별 로드맵 요약'],['12월까지의 흐름','과목별 한눈에 보기'],['국어','현재 진행 방식과 계획'],['영어','성적·선생님 의견·계획'],['수학','진도 현황과 선생님 전달 사항'],['소통 계획 안내','앞으로의 공유 일정']]);
 </script>
 <script>
