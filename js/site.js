@@ -295,7 +295,7 @@ addEventListener('scroll',()=>{let c=null;if(!document.body.classList.contains('
  function row(r){
   const body=r.g?r.g.map(x=>`<h5>${x[0]}</h5>${ul(x[1])}`).join(''):(r.t?`<h5>${r.t}</h5>`:'')+ul(r.items);
   const side=r.aim?`<em>수업 중심 목표</em>${r.aim}`:`<em>클리닉</em>${r.clinic}`;
-  return `<div class="cu-row ${r.k}"><div><div class="cu-when">${r.w}</div><span class="cu-tag">${r.tag}</span></div><div>${body}</div><div class="cu-aim">${side}</div></div>`;
+  return `<div class="cu-row ${r.k}"><div>${r.w?`<div class="cu-when">${r.w}</div>`:''}<span class="cu-tag">${r.tag}</span></div><div>${body}</div><div class="cu-aim">${side}</div></div>`;
  }
  function render(){
   const c=list[si],[bg,fg,ln]=SUBJ_COLOR[c.subj],gs=Object.keys(c.grades).sort((a,b)=>GORDER.indexOf(a)-GORDER.indexOf(b));
@@ -308,7 +308,7 @@ addEventListener('scroll',()=>{let c=null;if(!document.body.classList.contains('
     <div class="cu-steps">${g.steps.map(s=>`<div><b>${s[0]}</b><strong>${s[1]}</strong><span>${s[2]}</span></div>`).join('')}</div>
     <div class="cu-sub">수업 목표</div>
     <div class="cu-goals">${g.goals.map(x=>`<div class="cu-goal"><h4>${x[0]}</h4><p>${x[1].join(' ')}</p></div>`).join('')}</div>${dots(g.goals.length)}
-    <div class="cu-sub">연간 로드맵</div>
+    <div class="cu-sub">${c.road||'연간 로드맵'}</div>
     <div class="cu-tl">${g.rows.map(row).join('')}</div>${dots(g.rows.length)}
     <div class="cu-sub">관리 시스템</div>
     <div class="cu-care">${g.care.map(x=>`<span>${x}</span>`).join('')}</div>
