@@ -63,7 +63,7 @@ const TEACHERS=[
    subjects_teach:['수능 영어','내신 영어'],target:'고1·2·3 / N수',
    videos:[{title:'2027학년도 9월 평가원 모의고사 해설강의(주요문항)',id:'ee_qijo6E3M'},{title:'수능 영어 어법 총정리',id:'OxbckhhrfeA'}],blogLinks:[{title:'권세은T 강사 소개',url:'https://blog.naver.com/yourmate_gimpo/224333383667'},{title:'신목고2 내신 분석',url:'https://blog.naver.com/edumate_mokdong/224434115070'},{title:'권세은T 수능 영어 커리큘럼',url:'https://blog.naver.com/yourmate_gimpo/224359529122'},{title:'[후기] 영어 권세은T 수강후기',url:'https://blog.naver.com/edumate_mokdong/224264042226'}]},
   {name:'정다혜',filters:['영어'],role:null,subjects:['영어'],
-   msg:'영어를 마스터하는 가장 빠르고 정확한 방법',tags:[],
+   msg:'핵심만 남기는 논리적 압축독해',tags:[],
    career:['메이트학원 영어과 강사'],
    subjects_teach:['수능 영어','내신 영어','클리닉'],target:'고1·2·3 / N수',blogLinks:[]},
   {name:'김동률',filters:['영어'],role:null,subjects:['영어'],

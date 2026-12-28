@@ -222,18 +222,19 @@ function subjPosts(t,mine){
 function news(){const l=POSTS.filter(p=>p.blog===CFG.blog).slice(0,5);$('#news').hidden=!l.length;$('#nl').innerHTML=l.map(p=>post({t:p.title,u:p.link,d:p.date})).join('')}
 
 /* ── 수강 후기 ── */
+const RV=REVIEWS.filter(x=>!(x.n||[]).length||x.n.some(find));   /* 이 관에 없는 선생님 후기는 뺌 */
 let rs='전체',more=false;
 /* 제목에서 이름·과목이 되풀이되는 말을 덜어 냄: '[후기] 국어 김소진T 수강후기' → '국어 수강 후기' */
 const short=(s,t)=>s.replace(/^\[.*?\]\s*/,'').replace(t.name+'T','').replace(/수강\s*후기/,'수강 후기').replace('약술 논술','약술논술').replace('합격생 합격수기','합격수기').replace(' (학생 후기 포함)','').replace(/\s+/g,' ').trim();
 const reviewsOf=t=>linksOf(t).filter(x=>isReview(x.t)).map(x=>({...x,s:/논술/.test(x.t)?['논술',t.subjects[0]]:[t.subjects[0]]}));
-const quote=x=>`<div><b>${x.w}</b><span>${x.s.join(' · ')}${(x.n||[]).length?' · '+x.n.map(n=>n+'T').join(', '):''}</span><p>${x.t}</p></div>`;
+const quote=x=>`<div><b>${x.w}</b><span>${x.s.join(' · ')}${(x.n||[]).length?' · '+x.n.map(n=>n+'T').join(', ')+(x.k?' '+x.k:''):''}</span><p>${x.t}</p></div>`;
 function revs(){
-  const R=TS.map(t=>[t,reviewsOf(t)]),S=ALL_SUBJ.filter(s=>REVIEWS.some(x=>x.s.includes(s))||R.some(r=>r[1].some(x=>x.s.includes(s))));
+  const R=TS.map(t=>[t,reviewsOf(t)]),S=ALL_SUBJ.filter(s=>RV.some(x=>x.s.includes(s))||R.some(r=>r[1].some(x=>x.s.includes(s))));
   if(!S.includes(rs))rs='전체';
   $('#rs').innerHTML=['전체',...S].map(x=>`<button type="button" class="${x===rs?'on':''}" aria-pressed="${x===rs}">${x}</button>`).join('');
-  const ok=x=>rs==='전체'||x.s.includes(rs),q=REVIEWS.filter(ok),max=narrow()?2:4,T=R.map(([t,l])=>[t,l.filter(ok)]).filter(x=>x[1].length);
+  const ok=x=>rs==='전체'||x.s.includes(rs),q=RV.filter(ok),max=narrow()?2:4,mine=t=>RV.filter(x=>ok(x)&&(x.n||[]).includes(t.name)).length,T=R.map(([t,l])=>[t,l.filter(ok)]).filter(x=>x[1].length||mine(x[0]));
   $('#rv').innerHTML=(q.length?`<div class="qs">${(more?q:q.slice(0,max)).map(quote).join('')}</div>`:'')+(!more&&q.length>max?`<button type="button" class="btn l" id="rm">후기 ${q.length-max}개 더 보기</button>`:'')
-    +(T.length?`<h3 class="sh3">선생님별 후기</h3><div class="tr">${T.map(([t,l])=>`<div>${photo(t)}<div><b>${nm(t)}</b>${l.map(x=>`<a target="_blank" rel="noopener" href="${esc(x.u)}">${esc(short(x.t,t))}</a>`).join('')}</div></div>`).join('')}</div>`:'');
+    +(T.length?`<h3 class="sh3">선생님별 후기</h3><div class="tr">${T.map(([t,l])=>`<div>${photo(t)}<div><b>${nm(t)}</b>${l.map(x=>`<a target="_blank" rel="noopener" href="${esc(x.u)}">${esc(short(x.t,t))}</a>`).join('')}${mine(t)?`<a href="${go(t)}">학생 후기 ${mine(t)}개 보기</a>`:''}</div></div>`).join('')}</div>`:'');
 }
 $('#rs').onclick=e=>{if(e.target.matches('button')){rs=e.target.textContent;more=false;revs()}};
 $('#rv').onclick=e=>{if(e.target.id==='rm'){more=true;revs()}};
