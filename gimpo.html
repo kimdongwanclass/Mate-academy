@@ -20,316 +20,56 @@
 <meta property="og:image:alt" content="너를위한 메이트학원 김포관"/>
 <meta property="og:locale" content="ko_KR"/>
 <meta name="twitter:card" content="summary_large_image"/>
-<link rel="preconnect" href="https://fonts.googleapis.com"/>
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet"/>
-<link rel="stylesheet" href="css/site.css">
-<style>:root{--g:#0C357F;--g-lt:#E8EDF7;--bk:#0A1520;--accent:var(--g);--accent-dk:#092A66;--accent-rgb:12,53,127;--g-rgb:12,53,127;--accent-soft:#F5F8FF;--accent-soft2:#E8EDF7;--accent-shadow-hover:rgba(12,53,127,.15);--nav-hover:var(--g);--sf-on:var(--g);--cta-bg:var(--g)}</style>
+<link rel="preload" href="fonts/wanted-core.woff2" as="font" type="font/woff2" crossorigin/>
+<link rel="stylesheet" href="css/common.css"/>
+<link rel="stylesheet" href="css/site.css"/>
 </head>
-<body>
-<!-- POPUP -->
-<div id="popup" role="dialog" aria-label="겨울방학특강 신청 안내">
-  <div class="pp-box">
-    <a href="winter.html?b=gimpo" class="pp-win">
-      <span class="pw-eb">WINTER SPECIAL</span>
-      <strong>겨울방학특강<br/><em>신청 접수 중</em></strong>
-      <span class="pw-tx">김포관 특강의 강사·요일·시간·수강료를 확인하고<br/>온라인으로 바로 신청하세요.</span>
-      <span class="pw-btn">특강 보고 신청하기 <i aria-hidden="true">→</i></span>
-    </a>
-    <div class="pp-foot"><button type="button" id="pp-today">오늘 하루 보지 않기</button><button type="button" id="pp-close">닫기 ✕</button></div>
-  </div>
-</div>
+<body data-n="김포관" data-f="너를위한메이트" data-kakao="http://pf.kakao.com/_xfAZaX/chat" data-blog="yourmate_gimpo">
+<script src="js/head.js" data-p="home" data-b="gimpo"></script>
 
+<!-- 첫 화면: 왼쪽 관 소개, 오른쪽 특강·과목 (과목 칸은 js/site.js 가 강사 자료로 채움) -->
+<main class="top" id="top"><div class="L"><div class="in"><h1>너와 함께, 정상으로!</h1><p>너를위한메이트학원 · 사우중로 92, 3층</p></div><img src="img/main/team-gimpo-1400.webp" srcset="img/main/team-gimpo-700.webp 700w, img/main/team-gimpo-1400.webp 1400w" sizes="(max-width:760px) 82vw, 620px" width="1400" height="512" alt="김포관 선생님들"/></div>
+<div class="R" id="R"><a class="hot win-only" href="winter.html?b=gimpo"><b>겨울방학특강</b><span>신청하기 →</span></a></div></main>
 
+<section id="teachers" class="sec"><div class="w"><h2>너를위한메이트 강사진</h2><div class="f" id="t-f"></div><div id="tg"></div></div></section>
 
-<!-- DETAIL -->
-<div id="page-detail">
-  <div class="detail-hd"><button class="btn-back" onclick="closeDetail()">강사진으로 돌아가기</button><div class="detail-hd-title" id="d-breadcrumb"></div></div>
-  <div class="detail-hero"><div class="wrap"><div class="detail-hero-in">
-    <div class="detail-avatar"><img id="d-photo" src="" alt=""/></div>
-    <div>
-      <div class="detail-eyebrow" id="d-subject"></div>
-      <div class="detail-name" id="d-name"></div>
-      <div class="detail-msg" id="d-msg"></div>
-      <div class="detail-tags" id="d-tags"></div>
-    </div>
-  </div></div></div>
-  <div class="detail-body"><div class="wrap"><div class="detail-grid">
-    <div>
-      <div class="d-sec-t">경력 및 학력</div><div class="d-career" id="d-career"></div>
-      <div class="d-sec-t" id="d-cls-title" style="display:none">담당 수업</div><div class="d-career" id="d-cls"></div>
-      <div class="d-sec-t" id="d-sch-title" style="display:none">수업 시간표</div><div class="d-sched" id="d-sched"></div>
-      <div class="d-sec-t" id="d-rv-title" style="display:none">수강후기</div><div class="d-rv-list" id="d-rv"></div>
-      <div class="d-sec-t" id="d-blog-title" style="display:none">관련 블로그 링크</div><div class="blog-links" id="d-blog-links"></div>
-      <div class="d-sec-t" id="d-vid-title" style="display:none;margin-top:28px">수업 맛보기</div><div class="vid-links" id="d-vid-links"></div>
-    </div>
-    <div>
-    </div>
-  </div></div></div>
-</div>
+<!-- 내용: data/curriculum.js -->
+<section id="curriculum" class="sec g"><div class="w"><h2>연간 커리큘럼</h2><div id="cu-root" class="min"></div><button type="button" class="btn l" id="cu-more" aria-expanded="false">로드맵·관리까지 모두 보기</button><p class="nt">과목별 기본 틀이에요. 선생님에 따라 교재와 진도가 다를 수 있어요.</p></div></section>
 
-<!-- MOBILE BOTTOM NAV -->
-<nav id="mob-bar">
-  <a href="#teachers" class="mb-item ml2"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.9 3.9-6 7.5-6s6.6 2.1 7.5 6"/></svg></span>강사진</a>
-  <a href="#curriculum" class="mb-item ml2"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5C6.5 4.5 9.5 4.5 12 6c2.5-1.5 5.5-1.5 8-.5V19c-2.5-1-5.5-1-8 .5-2.5-1.5-5.5-1.5-8-.5z"/><path d="M12 6v13.5"/></svg></span>커리큘럼</a>
-  <a href="#schedule" class="mb-item ml2"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span>시간표</a>
-  <a href="#reviews" class="mb-item ml2"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5h14v10H10l-4 3.5v-3.5H5z"/></svg></span>수강후기</a>
-  <a href="tel:031-8049-0716" class="mb-item mb-tel"><span class="mb-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 4.5h3l1.4 3.6-1.9 1.3a10 10 0 0 0 5.5 5.5l1.3-1.9 3.6 1.4v3c0 .9-.7 1.6-1.6 1.6A14.6 14.6 0 0 1 5 6.1c0-.9.7-1.6 1.6-1.6z"/></svg></span>전화 상담</a>
-</nav>
+<!-- 내용: 구글 시트 「메이트 강의목록」에서 저절로 읽어 옴 -->
+<section id="schedule" class="sec"><div class="w"><h2>수업 시간표</h2><p class="d sched-updated"></p><div id="grade-btns" class="f"></div><div id="subj-btns" class="f s"></div><div id="sched-grid"></div><p class="nt">시간표는 바뀔 수 있어요. 정확한 시간은 <a class="tx" href="#consult">전화나 카카오톡</a>으로 확인해 주세요.</p></div></section>
 
-<!-- TOPBAR -->
-<div id="topbar"><div class="wrap"><div class="tb-in">
-  <div class="tb-branches">
-    <a href="index.html" class="tb-b tb-home" style="text-decoration:none"><span style="font-size:8px">←</span> 메인</a><a href="mokdong.html" class="tb-b" style="text-decoration:none"><span class="pip dim"></span> 목동관</a>
-    <div class="tb-b on"><span class="pip"></span> 김포관</div>
-    <a href="winter.html?b=gimpo" class="tb-b tb-win" style="text-decoration:none"><span class="pip"></span> 겨울방학특강</a>
-    <a href="matelab.html" class="tb-b" style="text-decoration:none"><span class="pip dim"></span> 메이트랩</a>
-    <a href="allcare.html" class="tb-b" style="text-decoration:none"><span class="pip dim"></span> 올케어</a>
-    <a href="https://www.youtube.com/@mate-4u" target="_blank" rel="noopener" class="tb-b" style="text-decoration:none"><span class="pip dim"></span> YouTube <span style="font-size:9px;opacity:.6">↗</span></a>
-  </div>
-  <div class="tb-r"><span>평일 16:00 ~ 22:00</span><div class="tb-div"></div><a href="tel:03180490716">031-8049-0716</a></div>
-</div></div></div>
+<!-- 내용: data/reviews.js + 블로그 후기 -->
+<section id="reviews" class="sec g"><div class="w"><h2>수강 후기</h2><div class="f" id="rs"></div><div class="rv" id="rv"></div></div></section>
 
-<!-- HEADER -->
-<header id="hd"><div class="wrap"><div class="hd-in">
-  <a href="#hero" class="hd-logo"><img src="img/logo/gimpo.png" alt="너를위한 메이트학원"/></a>
-  <nav class="hd-nav">
-    <a href="#teachers">강사진</a><a href="#curriculum">커리큘럼</a><a href="#schedule">시간표</a><a href="#reviews">수강후기</a><a href="#consult">상담안내</a>
-    <a href="https://blog.naver.com/yourmate_gimpo" target="_blank" rel="noopener" style="color:var(--t3)">블로그<span class="ext-ic">↗</span></a>
-  </nav>
-  <div class="hd-r">
-    <a href="http://pf.kakao.com/_xfAZaX/chat" target="_blank" rel="noopener" class="btn-kk">카톡 문의하기</a>
-  </div>
-  <button class="burger" id="burger"><span></span><span></span><span></span></button>
-</div></div></header>
+<section id="care" class="sec"><div class="w care"><div><h2>메이트 올케어</h2><p class="d">국어·수학·영어 세 과목 수강생을 위한 담임 관리예요. 매일 플래너 앱에 기록하고, 담임이 확인해요.</p><a class="btn l" href="allcare.html">올케어 자세히 보기</a></div><div class="sh"><img src="img/allcare/app-today.webp" alt="플래너 앱 오늘 화면(예시 학생)" loading="lazy" width="780" height="1560"/><img src="img/allcare/app-week.webp" alt="플래너 앱 주간 화면(예시 학생)" loading="lazy" width="780" height="1560"/><img src="img/allcare/app-rank.webp" alt="플래너 앱 통계 화면(예시 학생)" loading="lazy" width="780" height="1560"/></div></div></section>
 
-<!-- SLIDE MOBILE NAV -->
-<nav id="mob">
-  <a href="#teachers" class="ml">강사진</a><a href="#curriculum" class="ml">커리큘럼</a><a href="#schedule" class="ml">시간표</a><a href="#reviews" class="ml">수강후기</a><a href="#consult" class="ml">상담안내</a>
-  <a href="https://blog.naver.com/yourmate_gimpo" target="_blank" class="ml" style="color:var(--t3)">블로그 ↗</a>
-  <div class="mob-cta">
-    <a href="http://pf.kakao.com/_xfAZaX/chat" target="_blank" rel="noopener" class="mob-btn-kk">카카오톡 채널 상담</a>
-    <a href="tel:03180490716" class="mob-btn-out">031-8049-0716</a>
-    <a href="#consult" class="mob-btn-or ml">상담 안내 →</a>
-  </div>
-</nav>
+<section id="lab" class="sec g"><div class="w lab"><div><h2>메이트랩</h2><p class="d">국어·영어·인문논술 자체 교재와 어휘 학습 웹</p><a class="btn l" href="matelab.html">교재 모두 보기</a></div><div class="bk"><img src="img/matelab/kr-allinone-1.webp" alt="국어 교재" loading="lazy"/><img src="img/matelab/kr-grammar-1.webp" alt="국어 문법 교재" loading="lazy"/><img src="img/matelab/en-voca-basic.webp" alt="영어 단어 교재" loading="lazy"/><img src="img/matelab/en-macro-1.webp" alt="영어 교재" loading="lazy"/><img src="img/matelab/nonsul-basic.webp" alt="인문논술 교재" loading="lazy"/></div></div></section>
 
-<!-- HERO -->
-<section id="hero" class="has-bn">
-  <!-- 겨울방학특강 배너 -->
-  <a href="winter.html?b=gimpo" class="win-bn"><div class="wrap"><span class="wb-tag">신청 접수 중</span><b>겨울방학특강</b><span class="wb-tx">김포관 특강 확인하고 온라인으로 신청하세요</span><span class="wb-go">신청하기 <i aria-hidden="true">→</i></span></div></a>
-  <div class="hero-grain"></div>
-  <div class="wrap"><div class="hero-in">
-    <div class="hero-text">
-      <div class="hero-eyebrow">너를위한메이트학원 · 김포 고등 내신·수능 관리형 단과</div>
-<h1 class="hero-h1"><span class="h1-sub">당신을 위한 입시 연구소,</span><span class="h1-main">너를위한 메이트</span></h1>
-      <p class="hero-sub">대형학원의 강의력과 전문학원의 밀착 관리를 동시에,<br/>여러분의 마지막 학원이 되겠습니다.</p>
-      <div class="hero-nav-row hero-cta">
-        <a href="#consult" class="btn-or">상담 안내 <span aria-hidden="true">→</span></a>
-        <a href="#teachers" class="btn-gh">강사진 보기</a>
-      </div>
-    </div>
-    <div class="hero-logo-col hero-team">
-      <img class="ht-logo" src="img/logo/gimpo.png" alt="" aria-hidden="true"/>
-      <img class="ht-photo" src="img/main/team-gimpo-1400.webp" srcset="img/main/team-gimpo-700.webp 700w, img/main/team-gimpo-1400.webp 1400w" sizes="(max-width:768px) 100vw, 720px" width="1400" height="512" alt="김포관 선생님들"/>
-    </div>
-  </div></div>
-</section>
+<section id="news" class="sec" hidden><div class="w"><div class="nh"><h2>학원 소식</h2><a class="btn l" target="_blank" rel="noopener" href="https://blog.naver.com/yourmate_gimpo">블로그 전체 보기</a></div><div class="nl" id="nl"></div></div></section>
 
-<!-- TEACHERS -->
-<section id="teachers" class="sec" data-tab><div class="wrap">
-  <div class="sec-label">Mates</div>
-  <h2 class="sec-h2" style="margin-bottom:5px">함께 달리는 메이트</h2>
-  <p class="sec-desc" style="margin-bottom:18px">카드를 클릭하면 강사 상세 정보를 확인할 수 있습니다.</p>
-  <div class="t-filter-bar" id="t-filter-bar">
-    <button class="t-filter-btn on" data-f="전체">전체</button>
-    <button class="t-filter-btn" data-f="국어">국어</button>
-    <button class="t-filter-btn" data-f="수학">수학</button>
-    <button class="t-filter-btn" data-f="영어">영어</button>
-    <button class="t-filter-btn" data-f="사회">사회</button>
-    <button class="t-filter-btn" data-f="과학">과학</button>
-    <button class="t-filter-btn" data-f="논술">논술</button>
-    <button class="t-filter-btn" data-f="면접·컨설팅">면접·컨설팅</button>
-  </div>
-  <div class="t-grid" id="t-grid"></div>
-</div></section>
+<section id="consult" class="sec g"><div class="w"><h2>김포관 오시는 길·상담</h2><div class="cr"><div><h3>너를위한메이트학원</h3><p>사우중로 92, 3층<br/>김포 사우동에 있어요.<br/>031-8049-0716<br/>상담 평일 16:00~22:00</p><div class="b"><a class="btn k" target="_blank" rel="noopener" href="http://pf.kakao.com/_xfAZaX/chat">카톡 문의</a><a class="btn l" href="tel:03180490716">전화 상담</a><a class="btn l" target="_blank" rel="noopener" href="https://map.naver.com/p/search/너를위한메이트학원">네이버 지도</a><a class="btn l" target="_blank" rel="noopener" href="https://blog.naver.com/yourmate_gimpo">블로그</a></div><p class="cs">카톡에는 학교, 학년, 상담 받고 싶은 과목을 남겨 주세요.</p></div></div></div></section>
 
-<!-- CURRICULUM (내용: data/curriculum.js) -->
-<section id="curriculum" class="sec" data-tab><div class="wrap">
-  <div class="sec-label">Curriculum</div>
-  <h2 class="sec-h2"><em>연간 커리큘럼</em></h2>
-  <p class="sec-desc" style="max-width:640px">내신과 수능을 차근차근 연결하며 같이 성장시킵니다.</p>
-  <div id="cu-root"></div>
-  <div class="sched-tip cu-note">위 커리큘럼은 과목별 기본 틀입니다. 담당 선생님에 따라 교재·진도·수업 구성에 세부적인 차이가 있을 수 있으니, 자세한 내용은 상담을 통해 확인해 주세요.</div>
-</div></section>
+<!-- 강사 소개 화면 (강사 카드를 누르면 여기만 보임) -->
+<div id="tp" hidden></div>
 
-<!-- SCHEDULE -->
-<section id="schedule" class="sec" data-tab><div class="wrap">
-  <div class="sched-top">
-    <div>
-      <div class="sec-label">Schedule</div>
-      <h2 class="sec-h2" style="margin-bottom:3px">수업 시간표</h2>
-      <p class="sec-desc" style="font-size:13px"><span class="sched-updated-wrap" style="display:none"><strong style="color:var(--t1)" class="sched-updated"></strong> · </span>선택한 학년 버튼을 한 번 더 누르면 처음으로 돌아가요</p>
-    </div>
-  </div>
-  <div class="sched-filters" id="grade-btns"></div>
-  <div class="sf-subj-btns" id="subj-btns"></div>
-  <div class="sched-grid" id="sched-grid"></div>
-  <div class="sched-tip">위 시간표는 <span class="sched-updated-wrap" style="display:none"><span class="sched-updated"></span>이며 </span>변경될 수 있습니다. 정확한 시간표는 <a href="#consult" style="color:var(--or);font-weight:700">전화·카카오톡</a>으로 문의해 주세요.</div>
-</div></section>
-
-
-<!-- REVIEWS -->
-<section id="reviews" class="sec" data-tab><div class="wrap">
-  <div class="sec-label">Reviews</div>
-  <h2 class="sec-h2">실제 수강생 · 학부모 이야기</h2>
-  <div class="rv-grid">
-    <div class="rv-card reveal"><div class="rv-q" aria-hidden="true">“</div><p class="rv-txt">수업 준비와 커리큘럼이 체계적으로 구성되어 있어, 기초가 약한 학생들 또한 충분히 좋은 성과를 기대할 수 있을 것 같습니다. 무엇보다 선생님께서 수업 하나하나를 위해 얼마나 많은 노력을 기울이시는지 그 진심이 고스란히 전해집니다.</p><div class="rv-meta"><div class="rv-av">학부모</div><div><div class="rv-name">N수 학부모</div><div class="rv-det">수강 과목 : 국어 · 수학 · 영어 · 사회</div></div></div></div>
-    <div class="rv-card reveal" style="transition-delay:.07s"><div class="rv-q" aria-hidden="true">“</div><p class="rv-txt">처음엔 동경이었고, 쌤이랑 1년 가까이를 함께하면서 느낀 선생님의 친절과 섬세함, 긍정적 태도와 열정의 자세는 곧 동경을 넘어 존경이 되었습니다..!</p><div class="rv-meta"><div class="rv-av rv-av-st">학생</div><div><div class="rv-name">N수 학생</div><div class="rv-det">수강 과목 : 영어</div></div></div></div>
-    <div class="rv-card reveal" style="transition-delay:.14s"><div class="rv-q" aria-hidden="true">“</div><p class="rv-txt">선생님 감사합니다~ 조금 더 일찍 OO가 선생님을 만났더라면 좋았을 것 같다는 생각이 드네요~~ㅠㅠ 수능이 얼마 남지 않았지만 OO가 자신감을 가지고 시험에 임할 수 있도록 많은 격려와 지도 부탁드립니다. 감사합니다.</p><div class="rv-meta"><div class="rv-av">학부모</div><div><div class="rv-name">고3 학부모</div><div class="rv-det">수강 과목 : 영어</div></div></div></div>
-    <div class="rv-card reveal"><div class="rv-q" aria-hidden="true">“</div><p class="rv-txt">자세하게 알려 주셔서 도움이 많이 됩니다. OO이가 예전에 듣던 수업에서 바꾸길 너무 잘했다고 하더라고요. 이제 2달 정도 남았는데, 남은 시간 동안 막판 스퍼트 잘할 수 있도록 선생님도 도와주세요. 피드백 감사합니다.</p><div class="rv-meta"><div class="rv-av">학부모</div><div><div class="rv-name">고3 학부모</div><div class="rv-det">수강 과목 : 국어 · 영어</div></div></div></div>
-    <div class="rv-card reveal" style="transition-delay:.07s"><div class="rv-q" aria-hidden="true">“</div><p class="rv-txt">늘 한결같은 마음으로 세심하게 살펴 주시고 챙겨 주셔서, 제가 오히려 감사한 마음이 더 큽니다. 아이들 하나하나 헤아려 주시니 늘 든든하고 감사한 마음이에요.</p><div class="rv-meta"><div class="rv-av">학부모</div><div><div class="rv-name">고1 학부모</div><div class="rv-det">수강 과목 : 수학 · 영어 · 사회</div></div></div></div>
-    <div class="rv-card reveal" style="transition-delay:.14s"><div class="rv-q" aria-hidden="true">“</div><p class="rv-txt">제가 모의고사 지문의 모든 문장을 다 읽으면서 풀어서 시간이 부족했는데... 어떤 문장에 집중해서 보면 되는지 포인트를 알려 주셔서 완전 정말로 진짜로 많이 좋았어요.</p><div class="rv-meta"><div class="rv-av rv-av-st">학생</div><div><div class="rv-name">고1 학생</div><div class="rv-det">수강 과목 : 국어 · 수학 · 영어</div></div></div></div>
-  </div>
-</div></section>
-
-
-
-
-<!-- BLOG 새 글 (네이버 블로그 자동 연동: js/blog.js → /api/blog) -->
-<section id="tp" class="sec tp-sec" aria-label="강사진 미리보기"><div class="wrap">
-  <div class="bl-top">
-    <div>
-      <div class="sec-label">Mates</div>
-      <h2 class="sec-h2" style="margin-bottom:0">과목별 강사진</h2>
-    </div>
-    <a href="#teachers" class="bl-more">강사진 전체 보기 →</a>
-  </div>
-  <div class="tp-wrap">
-    <button type="button" class="tp-arr tp-prev" aria-label="이전 선생님">‹</button>
-    <div class="tp-row" id="tp-row"></div>
-    <button type="button" class="tp-arr tp-next" aria-label="다음 선생님">›</button>
-  </div>
-</div></section>
-
-<section id="blog" class="sec" data-blog="yourmate_gimpo" data-count="5" hidden><div class="wrap">
-  <div class="bl-top">
-    <div>
-      <div class="sec-label">News</div>
-      <h2 class="sec-h2" style="margin-bottom:0">학원 소식</h2>
-    </div>
-    <a href="https://blog.naver.com/yourmate_gimpo" target="_blank" rel="noopener" class="bl-more">블로그 전체 보기 ↗</a>
-  </div>
-  <div class="bl-list" id="blog-list"></div>
-</div></section>
-
-<!-- CONSULT -->
-<section id="consult" class="sec"><div class="wrap">
-  <div class="sec-label">Contact</div>
-  <h2 class="sec-h2" style="margin-bottom:28px">궁금한 점은<br/><em>언제든 물어보세요</em></h2>
-  <div class="cs-primary">
-    <a href="http://pf.kakao.com/_xfAZaX/chat" target="_blank" rel="noopener" class="cs-action cs-kakao">
-      <div class="ca-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3C6.5 3 2 6.6 2 11c0 2.8 1.9 5.3 4.7 6.7L5.8 21l3.9-2.2c.7.1 1.5.2 2.3.2 5.5 0 10-3.6 10-8s-4.5-8-10-8z"/></svg></div>
-      <div>
-        <div class="ca-lbl">카카오톡 채널 상담</div>
-        <div class="ca-val">너를위한 메이트학원 채널</div>
-        <div class="ca-sub">학교 / 학년 / 상담 희망 과목을 남겨 주세요</div>
-      </div>
-    </a>
-    <a href="tel:03180490716" class="cs-action">
-      <div class="ca-icon-wrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div>
-      <div>
-        <div class="ca-lbl">전화 상담</div>
-        <div class="ca-val">031-8049-0716</div>
-        <div class="ca-sub">평일 16:00 ~ 22:00</div>
-      </div>
-    </a>
-  </div>
-  <div class="cs-secondary">
-    <a href="https://map.naver.com/p/search/너를위한메이트학원" target="_blank" rel="noopener" class="cs-sec-card">
-      <span class="cs-sec-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 0 0-14 0c0 4.900 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
-      <div><div class="cs-sec-lbl">위치 · 네이버 지도</div><div class="cs-sec-val">사우중로 92, 3층</div><div style="font-size:11px;color:var(--t4);margin-top:1px">김포 사우동</div></div>
-    </a>
-    <a href="https://blog.naver.com/yourmate_gimpo" target="_blank" rel="noopener" class="cs-sec-card">
-      <span class="cs-sec-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13 7l4 4"/></svg></span>
-      <div><div class="cs-sec-lbl">네이버 블로그</div><div class="cs-sec-val">학원 소식 · 입시 정보</div><div style="font-size:12px;color:var(--or);margin-top:2px;font-weight:700">바로가기 ↗</div></div>
-    </a>
-    <a href="#schedule" class="cs-sec-card">
-      <span class="cs-sec-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-      <div><div class="cs-sec-lbl">수업 시간표</div><div class="cs-sec-val">홈페이지에서 확인</div><div style="font-size:12px;color:var(--or);margin-top:2px;font-weight:700">시간표 보기 →</div></div>
-    </a>
-  </div>
-</div></section>
-
-<!-- FOOTER -->
-<footer id="ft"><div class="wrap"><div class="ft-in">
-  <div class="ft-top-row">
-    <a href="#hero" class="ft-logo"><img src="img/logo/gimpo.png" alt="너를위한 메이트학원"/></a>
-    <div class="ft-links">
-      <details class="fam-dd"><summary>패밀리 사이트 <span class="car">▲</span></summary><div class="fam-menu"><a href="mokdong.html">목동관</a><a href="gimpo.html" class="act" aria-current="page">김포관<span class="ext">현재</span></a><a href="matelab.html">메이트랩</a><a href="allcare.html">메이트 올케어</a><a href="https://www.youtube.com/@mate-4u" target="_blank" rel="noopener">YouTube 채널<span class="ext">↗</span></a></div></details>
-      <div class="ft-divr"></div>
-      <a href="https://blog.naver.com/yourmate_gimpo" target="_blank" rel="noopener">블로그 ↗</a>
-    </div>
-  </div>
-  <div class="ft-biz">
+<footer><div class="w"><div class="fl"><b>메이트 김포</b><nav aria-label="다른 페이지"><a href="mokdong.html">목동관</a><a href="matelab.html">메이트랩</a><a href="allcare.html">메이트 올케어</a><a target="_blank" rel="noopener" href="https://www.youtube.com/@mate-4u">유튜브</a><a target="_blank" rel="noopener" href="https://blog.naver.com/yourmate_gimpo">블로그</a></nav></div>
+<div class="ft-biz">
     <strong>너를위한 메이트학원</strong> | 대표 : 유옥경 | 사업자등록번호: 395-94-02152 | 학원등록번호: 제2245호<br/>
     경기도 김포시 사우중로 92, 3층 | 전화 031-8049-0716 | 교습과정: 학교교과교습학원(보습·논술)<br/>
-    <span style="opacity:.7">교습비 공시 [4주 기준] &ensp;국어 32·34만원 &ensp;수학 42·45만원 &ensp;영어 34·40·42만원 &ensp;사회/과학 30·34만원 &ensp;논술 36만원</span>
+    <span>교습비 공시 [4주 기준] &ensp;국어 32·34만원 &ensp;수학 42·45만원 &ensp;영어 34·40·42만원 &ensp;사회/과학 30·34만원 &ensp;논술 36만원</span>
   </div>
-  <div class="ft-copy">메이트학원 Since 2024 · © 너를위한 메이트학원 김포관. All rights reserved.</div>
-</div></div></footer>
+  <div class="ft-copy">메이트학원 Since 2024 · © 너를위한 메이트학원 김포관. All rights reserved.</div></div></footer>
 
-<button id="stb" onclick="window.scrollTo({top:0,behavior:'smooth'})">▲</button>
+<!-- 휴대폰 아래 메뉴 -->
+<nav class="bar" aria-label="아래 메뉴"><a href="#teachers"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c.9-3.9 3.9-6 7.5-6s6.6 2.1 7.5 6"/></svg>강사진</a><a href="#schedule"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg>시간표</a><a class="hot win-only" href="winter.html?b=gimpo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10l4 4v12H5zM9 13l2 2 4-4"/></svg>특강 신청</a><a class="win-off" href="tel:03180490716"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>전화</a><a href="#consult"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4c-5 0-9 3-9 7 0 2.5 1.6 4.6 4 5.9L6.2 20l3.6-2.2c.7.1 1.4.2 2.2.2 5 0 9-3 9-7s-4-7-9-7z"/></svg>상담하기</a></nav>
 
 <script src="data/gimpo.js"></script>
+<script src="data/reviews.js"></script>
 <script src="data/curriculum.js"></script>
 <script src="js/site.js"></script>
+<script src="js/blog.js"></script>
 <script src="js/snow.js"></script>
 <script src="js/kakao.js" data-b="gimpo"></script>
-<script src="js/tabs.js"></script>
-<script src="js/blog.js"></script>
-<script>
-(function(){
-})();
-</script>
-<script>
-/* 패밀리 드롭다운: 바깥 클릭 시 닫기 */
-document.addEventListener('click',function(e){document.querySelectorAll('details.fam-dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open');});});
-</script>
-<script>
-/* 수강후기 자동 넘김: 3.5초마다 한 장씩, 끝나면 처음으로 자연스럽게 이어짐 */
-(function(){
-  const g=document.querySelector('.rv-grid');if(!g)return;
-  const cards=[...g.children];const n=cards.length;
-  const tr=document.createElement('div');tr.className='rv-track';
-  cards.forEach(c=>{c.classList.remove('reveal');c.style.transitionDelay='';tr.appendChild(c);});
-  cards.forEach(c=>{const k=c.cloneNode(true);k.setAttribute('aria-hidden','true');tr.appendChild(k);});
-  g.appendChild(tr);
-  const dots=document.createElement('div');dots.className='rv-dots';
-  dots.innerHTML=cards.map((_,k)=>`<button type="button" class="rv-dot" aria-label="${k+1}번째 후기"></button>`).join('');
-  const nav=document.createElement('div');nav.className='rv-nav';
-  nav.innerHTML='<button type="button" class="rv-arr" aria-label="이전 후기">‹</button><button type="button" class="rv-arr" aria-label="다음 후기">›</button>';
-  nav.insertBefore(dots,nav.lastChild);g.after(nav);
-  let i=0,timer=null,hover=false;
-  const step=()=>tr.children[1].offsetLeft-tr.children[0].offsetLeft;
-  function place(anim){tr.style.transition=anim?'':'none';tr.style.transform='translateX('+(-i*step())+'px)';if(!anim){void tr.offsetWidth;tr.style.transition='';}
-    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===((i%n)+n)%n));}
-  function go(k){if(k<0){i+=n;place(false);}i=k<0?i-1:k;place(true);}
-  tr.addEventListener('transitionend',()=>{if(i>=n){i-=n;place(false);}});
-  function start(){clearInterval(timer);timer=setInterval(()=>{if(!hover&&!document.hidden)go(i+1);},3500);}
-  g.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')hover=true;});
-  g.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')hover=false;});
-  let sx=null;
-  g.addEventListener('pointerdown',e=>{sx=e.clientX;});
-  g.addEventListener('pointerup',e=>{if(sx===null)return;const dx=e.clientX-sx;sx=null;if(Math.abs(dx)>40){go(dx<0?i+1:i-1);start();}});
-  g.addEventListener('pointercancel',()=>{sx=null;});
-  g.addEventListener('dragstart',e=>e.preventDefault());
-  nav.firstChild.addEventListener('click',()=>{go(i-1);start();});
-  nav.lastChild.addEventListener('click',()=>{go(i+1);start();});
-  [...dots.children].forEach((d,k)=>d.addEventListener('click',()=>{i=((i%n)+n)%n;go(k);start();}));
-  window.addEventListener('resize',()=>place(false));
-  place(false);start();
-})();
-</script>
 </body>
 </html>

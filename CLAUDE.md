@@ -6,6 +6,8 @@
 ## 이 저장소는
 - 학부모·학생에게 보이는 **공개 홈페이지**. 주소: https://mate4u.netlify.app
 - 화면: `index.html`(메인) · `mokdong.html`(목동관) · `gimpo.html`(김포관) · `allcare.html`(메이트 올케어) · `matelab.html`(메이트랩 소개) · `winter.html`(겨울방학특강 신청 — 구글 Apps Script 웹앱과 연결)
+- 2026-12-28 새 구성: 맨 위 메뉴 `js/head.js`(모든 화면 공통) · 글씨체와 메뉴 모양 `css/common.css` · 메인·목동관·김포관 모양 `css/site.css`, 동작 `js/site.js`. 메인은 목동관과 같은 화면이고, 전에 김포관을 본 기기는 김포관으로 넘어간다.
+- 고칠 내용은 `data/`: 강사·논술 담당 `mokdong.js`·`gimpo.js`, 수강 후기 `reviews.js`, 커리큘럼 `curriculum.js`.
 - `netlify/functions/` — 네이버 블로그 새 글 자동 연동(`/api/blog`)
 - `robots.txt`·`sitemap.xml`·대표 주소(canonical) — 검색 노출 설정. 페이지를 추가·삭제하면 sitemap도 고친다.
 
