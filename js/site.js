@@ -19,7 +19,7 @@ const go=t=>'#t='+encodeURIComponent(t.name);
 let sj='전체';
 const card=(t,l)=>`<a href="${go(t)}">${photo(t)}<b>${nm(t)}</b><span>${l||subs(t).map(x=>`<i>${x}</i>`).join(' · ')}</span></a>`;
 function tiles(){
-  const ns=NONSUL.map(([k,l])=>k.replace('논술','')+' '+l.map(x=>nm(find(x[0]))).join(', ')).join('<br>');
+  const ns=NONSUL.map(([k,l])=>`<i><em>${k.replace('논술','')}</em>${l.map(x=>nm(find(x[0]))).join(', ')}</i>`).join('');
   $('#R').insertAdjacentHTML('beforeend',SUBJ.map(s=>`<button type="button" data-s="${s}"><b>${s}</b><span>${s==='논술'?ns:by(s).map(nm).join(', ')}</span></button>`).join(''));
 }
 function list(){

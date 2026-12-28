@@ -340,3 +340,5 @@ footer a{color:inherit}
 @media(max-width:920px){section{scroll-margin-top:106px}}
 @media(max-width:760px){.vd{grid-template-columns:1fr}.tr img{height:72px}.pf aside img{height:100%}body{--kk-b:80px}#kk-fab{display:none}}
 @media(min-width:761px) and (max-width:900px){.pf aside img{height:100%}}
+/* 논술 칸: 인문·약술은 굵게, 이름은 옆 줄에 맞춤 */
+.R button span i{display:grid;grid-template-columns:auto 1fr;gap:0 9px;font-style:normal}.R button span i+i{margin-top:2px}.R button span em{font-style:normal;font-weight:700;color:var(--ink)}
