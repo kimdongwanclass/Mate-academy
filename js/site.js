@@ -227,7 +227,7 @@ let rs='전체',more=false;
 /* 제목에서 이름·과목이 되풀이되는 말을 덜어 냄: '[후기] 국어 김소진T 수강후기' → '국어 수강 후기' */
 const short=(s,t)=>s.replace(/^\[.*?\]\s*/,'').replace(t.name+'T','').replace(/수강\s*후기/,'수강 후기').replace('약술 논술','약술논술').replace('합격생 합격수기','합격수기').replace(' (학생 후기 포함)','').replace(/\s+/g,' ').trim();
 const reviewsOf=t=>linksOf(t).filter(x=>isReview(x.t)).map(x=>({...x,s:/논술/.test(x.t)?['논술',t.subjects[0]]:[t.subjects[0]]}));
-const quote=x=>`<div><b>${x.w}</b><span>${x.s.join(' · ')}${(x.n||[]).length?' · '+x.n.map(n=>n+'T').join(', ')+(x.k?' '+x.k:''):''}</span><p>${x.t}</p></div>`;
+const quote=x=>`<div><b>${x.w}</b><span>${x.s.join(' · ')}${(x.n||[]).length?' · '+x.n.map(n=>n+'T').join(', '):''}</span><p>${x.t}</p></div>`;
 function revs(){
   const R=TS.map(t=>[t,reviewsOf(t)]),S=ALL_SUBJ.filter(s=>RV.some(x=>x.s.includes(s))||R.some(r=>r[1].some(x=>x.s.includes(s))));
   if(!S.includes(rs))rs='전체';
