@@ -55,7 +55,7 @@ body{color:var(--ink);background:#fff;word-break:keep-all;-webkit-font-smoothing
 .cu-row.exam .cu-tag{background:#fff;color:var(--t2);border:1px solid var(--ln)}
 .cu-row h5{font-size:14.5px;font-weight:900;margin:0 0 4px}
 .cu-row h5::before{content:'▶ ';color:var(--sl);font-size:11px}
-.cu-row ul{margin-bottom:8px}.cu-row ul:last-child{margin-bottom:0}
+.cu-row ul{margin:0 0 8px;padding:0;list-style:none}.cu-row ul:last-child{margin-bottom:0}
 .cu-row li{font-size:13.5px;color:var(--t2);line-height:1.65;padding-left:11px;position:relative}
 .cu-row li::before{content:'';position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--t4)}
 .cu-aim{align-self:start;font-size:13px;color:var(--t1);font-weight:600;line-height:1.55;background:var(--sb);border-radius:6px;padding:10px 12px}

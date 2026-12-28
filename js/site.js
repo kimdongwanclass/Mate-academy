@@ -229,7 +229,7 @@ const short=(s,t)=>s.replace(/^\[.*?\]\s*/,'').replace(t.name+'T','').replace(/�
 const reviewsOf=t=>linksOf(t).filter(x=>isReview(x.t)).map(x=>({...x,s:/논술/.test(x.t)?['논술',t.subjects[0]]:[t.subjects[0]]}));
 const quote=x=>`<div><b>${x.w}</b><span>${x.s.join(' · ')}${(x.n||[]).length?' · '+x.n.map(n=>n+'T').join(', '):''}</span><p>${x.t}</p></div>`;
 function revs(){
-  const R=TS.map(t=>[t,reviewsOf(t)]),S=ALL_SUBJ.filter(s=>RV.some(x=>x.s.includes(s))||R.some(r=>r[1].some(x=>x.s.includes(s))));
+  const seen=new Set(),R=TS.map(t=>[t,reviewsOf(t).filter(x=>{const n=postNo(x.u);return !seen.has(n)&&seen.add(n)})]),S=ALL_SUBJ.filter(s=>RV.some(x=>x.s.includes(s))||R.some(r=>r[1].some(x=>x.s.includes(s))));
   if(!S.includes(rs))rs='전체';
   $('#rs').innerHTML=['전체',...S].map(x=>`<button type="button" class="${x===rs?'on':''}" aria-pressed="${x===rs}">${x}</button>`).join('');
   const ok=x=>rs==='전체'||x.s.includes(rs),q=RV.filter(ok),max=narrow()?2:4,mine=t=>RV.filter(x=>ok(x)&&(x.n||[]).includes(t.name)).length,T=R.map(([t,l])=>[t,l.filter(ok)]).filter(x=>x[1].length||mine(x[0]));
@@ -299,10 +299,10 @@ addEventListener('scroll',()=>{let c=null;if(!document.body.classList.contains('
  }
  function render(){
   const c=list[si],[bg,fg,ln]=SUBJ_COLOR[c.subj],gs=Object.keys(c.grades).sort((a,b)=>GORDER.indexOf(a)-GORDER.indexOf(b));
-  if(!gs.includes(gk))gk=gs[0];const g=c.grades[gk];
+  const k0=gs.includes(gk)?gk:gs[0],g=c.grades[k0];
   root.style.cssText=`--sb:${bg};--sc:${fg};--sl:${ln}`;
-  const main=g.tbd?`<div class="cu-tbd"><b>${c.subj} ${gk} 커리큘럼을 준비하고 있어요</b>자세한 내용은 상담에서 안내해 드려요.</div>`:`
-   <div class="cu-head"><small>${c.subj} · ${gk}</small><div class="cu-slogan">${g.slogan}</div>${g.sub?`<div class="cu-course">${g.sub}</div>`:''}</div>
+  const main=g.tbd?`<div class="cu-tbd"><b>${c.subj} ${k0} 커리큘럼을 준비하고 있어요</b>자세한 내용은 상담에서 안내해 드려요.</div>`:`
+   <div class="cu-head"><small>${c.subj} · ${k0}</small><div class="cu-slogan">${g.slogan}</div>${g.sub?`<div class="cu-course">${g.sub}</div>`:''}</div>
    <div class="cu-body">
     <div class="cu-sub">학습 단계</div>
     <div class="cu-steps">${g.steps.map(s=>`<div><b>${s[0]}</b><strong>${s[1]}</strong><span>${s[2]}</span></div>`).join('')}</div>
@@ -314,9 +314,9 @@ addEventListener('scroll',()=>{let c=null;if(!document.body.classList.contains('
     <div class="cu-care">${g.care.map(x=>`<span>${x}</span>`).join('')}</div>
    </div>`;
   root.innerHTML=`<div class="cu-tabs">${list.map((x,i)=>{const s=SUBJ_COLOR[x.subj];return `<button type="button" class="cu-tab${i===si?' on':''}" style="--sb:${s[0]};--sc:${s[1]};--sl:${s[2]}" data-s="${i}">${x.subj}</button>`}).join('')}</div>
-  <div class="cu-box"><div class="cu-grades">${gs.map(k=>`<button type="button" class="cu-gbtn${k===gk?' on':''}" data-g="${k}">${k}</button>`).join('')}</div>
+  <div class="cu-box">${gs.length>1?`<div class="cu-grades">${gs.map(k=>`<button type="button" class="cu-gbtn${k===k0?' on':''}" data-g="${k}">${k}</button>`).join('')}</div>`:''}
   ${main}
-  <div class="cu-foot"><span>내신 대비 기간은 학교별 학사일정에 따라 달라져요. 반은 레벨테스트 뒤에 정해요.</span><div class="cu-foot-btns">${LINK[c.subj]?`<a class="lab" href="${LINK[c.subj]}">${c.subj} 자체 교재 보기 →</a>`:''}<a href="#schedule">${c.subj} 시간표 보기 →</a></div></div></div>`;
+  <div class="cu-foot"><span>${c.foot||'내신 대비 기간은 학교별 학사일정에 따라 달라져요. 반은 레벨테스트 뒤에 정해요.'}</span><div class="cu-foot-btns">${LINK[c.subj]?`<a class="lab" href="${LINK[c.subj]}">${c.subj} 자체 교재 보기 →</a>`:''}<a href="#schedule">${c.subj} 시간표 보기 →</a></div></div></div>`;
   root.querySelectorAll('.cu-goals,.cu-tl').forEach(f=>f.addEventListener('scroll',()=>{const st=f.children,w=st[0].offsetWidth+10,n=Math.min(Math.round(f.scrollLeft/w),st.length-1);f.nextElementSibling.querySelectorAll('i').forEach((d,i)=>d.classList.toggle('on',i===n))}));
  }
  root.addEventListener('click',e=>{const t=e.target.closest('.cu-tab');if(t){si=+t.dataset.s;render();return}

@@ -35,7 +35,7 @@ const TEACHERS=[
    subjects:['국어','면접·컨설팅'],
    msg:'너의 마지막 입시 메이트',tags:['원장','연세대 국어국문학','국어학 석사과정'],
    career:['메이트학원 원장','연세대학교 국어국문학과 · 정치외교학과','연세대학교 일반대학원 국어학 석사과정','정교사 2급 교원자격증 취득','중앙대학교 · 연세대학교 인문논술 합격','2026년 이투스북 연간검토단','김포 당신을위한유어랩학원 국어 담당'],
-   subjects_teach:['수능 국어','내신 국어','약술논술(국어)','면접·컨설팅'],target:'고1·2·3 / N수',blogLinks:[{title:'김동완T 강사 소개',url:'https://blog.naver.com/edumate_mokdong/223439213179'},{title:'생기부 기반 면접 대비반 진행 방식',url:'https://blog.naver.com/yourmate_gimpo/224448440567'},{title:'[후기] 국어 김동완T 수강후기',url:'https://blog.naver.com/edumate_mokdong/224207132313'},{title:'[합격수기] 한양대 음대 합격생 합격수기',url:'https://blog.naver.com/edumate_mokdong/224182881117'}]},
+   subjects_teach:['수능 국어','내신 국어','약술논술(국어)','면접·컨설팅'],target:'고1·2·3 / N수',blogLinks:[{title:'김동완T 강사 소개',url:'https://blog.naver.com/edumate_mokdong/223439213179'},{title:'생기부 기반 면접 대비반 진행 방식',url:'https://blog.naver.com/yourmate_gimpo/224448440567'},{title:'[후기] 국어 김동완T 수강후기',url:'https://blog.naver.com/edumate_mokdong/224207132313'}]},
   {name:'권세은',filters:['영어'],role:null,subjects:['영어'],
    msg:'감이 아니라 구조로 보는 영어',tags:['영어 전임','과외어플 전국 상위 0.2%'],
    career:['메이트학원 영어과 전임강사','과외어플 전국 상위 0.2%','목동초등학교 · 목동중학교 · 진명여고 졸업'],
